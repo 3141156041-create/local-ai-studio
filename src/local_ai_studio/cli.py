@@ -1,6 +1,7 @@
 # Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
 # SPDX-License-Identifier: MIT · Watermark: MUSE-WM-aa82846e-f005999f
-"""命令行：detect / tools / recommend / ask / srt / remember / serve。"""
+"""命令行：detect / tools / recommend / ask / check / label / fit / srt /
+remember / serve。"""
 import argparse
 import json
 from pathlib import Path
@@ -29,6 +30,13 @@ def main(argv=None):
     p = sub.add_parser("ask")
     p.add_argument("text", nargs="+")
     p.add_argument("--tool", default="chat")
+    p = sub.add_parser("check")
+    p.add_argument("text", nargs="+")
+    p = sub.add_parser("label")
+    p.add_argument("text", nargs="*", default=[])
+    p.add_argument("--file", default="")
+    p = sub.add_parser("fit")
+    p.add_argument("text", nargs="+")
     p = sub.add_parser("srt")
     p.add_argument("text", nargs="+")
     p = sub.add_parser("remember")
@@ -90,6 +98,20 @@ def main(argv=None):
         from .webui import run_tool
         result = run_tool(args.tool, " ".join(args.text), lang=lang)
         print(result["result"])
+        return 0
+
+    if args.cmd in ("check", "label", "fit"):
+        from . import trust
+        if args.cmd == "check":
+            print(trust.format_check(
+                trust.check_answer(" ".join(args.text)), lang))
+        elif args.cmd == "label":
+            result = trust.make_label("\n".join(args.text), args.file,
+                                      engines.output_dir())
+            print(trust.format_label(result, lang))
+        else:
+            print(trust.format_fit(
+                trust.fit_check(" ".join(args.text), detect()), lang))
         return 0
 
     if args.cmd == "srt":

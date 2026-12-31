@@ -13,7 +13,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import ai_edit, editor as editor_engine, painter
+from . import ai_edit, editor as editor_engine, painter, trust
 from . import engines
 from .app_html import HTML
 from .catalog import TOOL_BY_ID, TOOLS, best_model
@@ -124,6 +124,39 @@ def run_tool(tool_id, user_input, file_path="", lang=DEFAULT_LANG):
         return {"result": "请点左侧「专业剪辑」进入多轨时间线编辑器："
                           "拖拽片段、转场、调色、字幕、音乐混音后一键导出。",
                 "model": "ffmpeg"}
+
+    if tool_id == "cite_guard":
+        sources = ""
+        if file_path.strip() and Path(file_path.strip()).is_file():
+            sources = Path(file_path.strip()).read_text(
+                encoding="utf-8", errors="replace")
+        report = trust.check_answer(user_input, sources)
+        text = trust.format_check(report, lang)
+        hits = ev.search_knowledge(user_input[:200])
+        if hits:
+            text += "\n\n本地知识库相关条目：\n" + "\n".join(
+                f"· {h['title']}：{h['text'][:80]}" for h in hits[:3])
+        model = engines.pick_installed_model(eng["ollama_models"])
+        if model:
+            try:
+                review, used = engines.llm_generate(
+                    "你是事实核查员。指出以下AI回答中可能编造、"
+                    "无出处或自相矛盾之处，没有就直说；不要编造新事实：\n"
+                    + user_input[:4000], model=model)
+                return {"result": text + "\n\n本地大模型复核：\n" + review,
+                        "model": used}
+            except Exception:
+                pass
+        return {"result": text, "model": "builtin"}
+    if tool_id == "ai_label":
+        result = trust.make_label(user_input, file_path,
+                                  engines.output_dir())
+        return {"result": trust.format_label(result, lang),
+                "model": "builtin"}
+    if tool_id == "fit_check":
+        result = trust.fit_check(user_input, hw)
+        return {"result": trust.format_fit(result, lang),
+                "model": "builtin"}
 
     if tool["engine"] == "ffmpeg":
         op = {"trim": "trim", "merge": "merge", "compress": "compress",

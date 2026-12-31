@@ -14,7 +14,7 @@
 ![记忆进化](screenshots/evolve.png)
 ![AI漫剧](screenshots/comic-drama.png)
 
-## 功能（36 个工具）
+## 功能（39 个工具）
 
 - **创作**：AI聊天、AI写作、AI漫剧（故事→分镜→画面提示词→竖屏成片）、
   短视频脚本、标题标签、翻译、摘要、代码助手、提示词优化
@@ -22,7 +22,8 @@
   压缩转格式、竖屏9:16、GIF、变速、AI字幕、字幕烧录、提取封面、高光切片
 - **图像**：专业绘画（图层/笔刷/AI生成/修图）、AI绘画（ComfyUI/SD）、绘画提示词、抠图去背景、图片放大
 - **音频**：语音转文字（Whisper）、AI配音、提取音频、音频降噪
-- **效率办公**：文档问答、会议纪要、思维导图大纲、OCR、看图理解
+- **效率办公**：文档问答、会议纪要、思维导图大纲、OCR、看图理解、AI答案核查、适不适合我
+- **可信三件套（v0.4.0）**：AI答案核查（引用/数字出处/绝对化表述检查，附来源原文可对照，有本地模型时叠加复核）、AI内容标识（发布文案+水印文字+出处记录与内容指纹，保存标识包）、适不适合我（按本机配置与预算判断工具/模型能不能跑、值不值，并推荐更适配的选择）。三者均为内置引擎，无模型也能用
 
 诚实说明：文生图/文生视频需要 ComfyUI 等本地引擎与对应模型，工具箱负责
 检测、推荐适配模型与生成提示词；剪辑类由 ffmpeg 真实执行；大模型类走
@@ -51,6 +52,9 @@ local-ai-studio tools                  # 全部工具及可用状态
 local-ai-studio recommend --task code  # 按硬件推荐模型
 local-ai-studio ask "写一条漫剧开场" --tool comic_drama
 local-ai-studio srt "大家好，今天聊聊本地大模型"
+local-ai-studio check "销量必然增长300%"   # AI答案核查
+local-ai-studio label "标题：漫剧第一集" "正文…"  # AI内容标识
+local-ai-studio fit "qwen2.5:14b 预算0"    # 适不适合我
 local-ai-studio remember "我喜欢热血风格"
 local-ai-studio evolve                 # 查看进化等级
 local-ai-studio --lang en tools        # 10大语言

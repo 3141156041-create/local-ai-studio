@@ -372,19 +372,20 @@ function renderGrid(){
  const q=$("search").value.trim().toLowerCase();
  const tools=state.tools.filter(x=>(cat==="discover"||x.category===cat)&&
   (!q||(x.name_zh+x.name_en+x.desc).toLowerCase().includes(q)));
- $("grid").innerHTML=tools.map(x=>`<div class="card"><h3>${esc(lang==="zh-CN"?x.name_zh:x.name_en)}</h3>
+ $("grid").innerHTML=tools.map(x=>`<div class="card"><h3>${esc(t(x.id)!==x.id?t(x.id):(lang==="zh-CN"?x.name_zh:x.name_en))}</h3>
  <p>${esc(x.desc)}</p><div class="row"><span class="pill ${x.status}">${esc(t(x.status))}</span>
  <button class="btn" data-tool="${x.id}">${esc(t("open_tool"))}</button></div></div>`).join("");
  document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
 }
 function openTool(id){if(id==="pro_editor")return go("editor");if(id==="pro_painter")return go("painter");tool=state.tools.find(x=>x.id===id);show("tool");
- $("tool-name").textContent=lang==="zh-CN"?tool.name_zh:tool.name_en;
+ $("tool-name").textContent=t(tool.id)!==tool.id?t(tool.id):(lang==="zh-CN"?tool.name_zh:tool.name_en);
+ $("input").placeholder=t(tool.id+"_hint")!==tool.id+"_hint"?t(tool.id+"_hint"):t("input_ph");
  $("tool-desc").textContent=tool.desc;
  $("tool-note").textContent=tool.note||"";
  const rec=tool.recommended_model;
  $("model-line").textContent=rec?`${t("model")}: ${rec.tag} · ${rec.note}`:"";
  $("pull").classList.toggle("hidden",!(tool.status==="need_model"&&rec));
- $("file").classList.toggle("hidden",!["ffmpeg","whisper","tts","ocr","rembg","upscale","comfy","comfy_video"].includes(tool.engine));
+ $("file").classList.toggle("hidden",!["ffmpeg","whisper","tts","ocr","rembg","upscale","comfy","comfy_video"].includes(tool.engine)&&!["cite_guard","ai_label"].includes(tool.id));
  $("result").textContent="";["copy","good","bad"].forEach(i=>$(i).classList.add("hidden"));
 }
 $("back").onclick=()=>go(cat==="discover"?"discover":tool.category);

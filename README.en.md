@@ -13,13 +13,19 @@ Grab the installer from
 and double-click — clean minimal window, no Python needed.
 From source: `start-windows.bat` / `start-mac.command` / `./start-linux.sh`.
 
-## Features (36 tools)
+## Features (39 tools)
 
 Create (chat, writing, comic drama, scripts, translation, code),
 Video (text-to-video via ComfyUI, trim, merge, compress, vertical 9:16,
 GIF, subtitles, highlights), Image (pro painter with layers/brushes/AI generation/retouch, text-to-image, background removal,
 upscale), Audio (speech-to-text, TTS, denoise), Productivity
-(document Q&A, meeting notes, OCR, vision).
+(document Q&A, meeting notes, OCR, vision), plus the Trust trio
+(v0.4.0): Answer Check (citations, number provenance, absolute-claim
+flags, optional local-model review), AI Content Label (caption,
+watermark text, provenance record with content fingerprint), and
+Fit Check (can this tool/model run on my PC, is it worth the budget,
+with better-fitting alternatives). All three are built-in and work
+without a model.
 
 Honest note: image/video generation needs a local engine such as
 ComfyUI plus its models; the studio detects it, recommends fitting

@@ -55,6 +55,15 @@ _TOOLS = [
   "把以下主题展开成思维导图大纲（Markdown层级）：\n{input}"),
  ("ocr", "office", "图片识字OCR", "OCR", "截图/照片提取文字（需Tesseract）", "ocr", 0, "", "{input}"),
  ("vision", "office", "看图理解", "Vision", "本地视觉模型看图答题", "llm_vision", 6, "vision", "{input}"),
+ ("cite_guard", "office", "AI答案核查", "Answer Check",
+  "查AI回答的引用、数字出处与绝对化表述，防编造", "builtin", 0, "chat",
+  "{input}"),
+ ("ai_label", "create", "AI内容标识", "AI Content Label",
+  "给AI生成的文章/图片/视频加合规标识与出处记录", "builtin", 0, "",
+  "{input}"),
+ ("fit_check", "office", "适不适合我", "Fit Check",
+  "按本机配置和预算判断AI工具/模型能不能跑、值不值", "builtin", 0, "chat",
+  "{input}"),
 ]
 
 TOOLS = [dict(id=t[0], category=t[1], name_zh=t[2], name_en=t[3], desc=t[4],
