@@ -1,0 +1,72 @@
+"""10 大语言界面文案。工具名中英双语，其余语言回退英文。"""
+LANGS = ["zh-CN", "en", "ja", "ko", "es", "fr", "de", "pt", "ru", "ar"]
+DEFAULT_LANG = "zh-CN"
+
+_ALIASES = {"zh": "zh-CN", "zh-cn": "zh-CN", "zh-tw": "zh-CN", "en-us": "en",
+            "en-gb": "en", "ja-jp": "ja", "ko-kr": "ko", "pt-br": "pt"}
+
+
+def normalize_lang(lang):
+    if not lang:
+        return DEFAULT_LANG
+    key = str(lang).strip().lower().replace("_", "-")
+    if key in _ALIASES:
+        return _ALIASES[key]
+    for code in LANGS:
+        if code.lower() == key or key.startswith(code.lower() + "-"):
+            return code
+    return DEFAULT_LANG
+
+
+def detect_lang():
+    import locale
+    try:
+        return normalize_lang(locale.getlocale()[0] or "")
+    except Exception:
+        return DEFAULT_LANG
+
+
+# key: [zh-CN, en, ja, ko, es, fr, de, pt, ru, ar]
+_ROWS = {
+ "app_name": ["本地AI工具箱", "Local AI Studio", "ローカルAIスタジオ", "로컬 AI 스튜디오", "Estudio IA Local", "Studio IA Local", "Lokales KI-Studio", "Estúdio IA Local", "Локальная ИИ-студия", "استوديو الذكاء المحلي"],
+ "discover": ["发现", "Discover", "発見", "탐색", "Descubrir", "Découvrir", "Entdecken", "Descobrir", "Обзор", "اكتشف"],
+ "create": ["创作", "Create", "創作", "창작", "Crear", "Créer", "Erstellen", "Criar", "Создание", "إنشاء"],
+ "video": ["视频剪辑", "Video Editing", "動画編集", "영상 편집", "Editar vídeo", "Montage vidéo", "Videoschnitt", "Editar vídeo", "Монтаж видео", "تحرير الفيديو"],
+ "image": ["图像", "Image", "画像", "이미지", "Imagen", "Image", "Bild", "Imagem", "Изображения", "الصور"],
+ "audio": ["音频", "Audio", "音声", "오디오", "Audio", "Audio", "Audio", "Áudio", "Аудио", "الصوت"],
+ "office": ["效率办公", "Productivity", "効率", "생산성", "Productividad", "Productivité", "Produktivität", "Produtividade", "Продуктивность", "الإنتاجية"],
+ "evolve": ["记忆进化", "Memory & Evolution", "記憶と進化", "기억과 진화", "Memoria y evolución", "Mémoire et évolution", "Gedächtnis & Evolution", "Memória e evolução", "Память и эволюция", "الذاكرة والتطور"],
+ "my_pc": ["我的电脑", "My Computer", "このパソコン", "내 컴퓨터", "Mi equipo", "Mon ordinateur", "Mein Computer", "Meu computador", "Мой компьютер", "جهازي"],
+ "search_ph": ["搜索工具…", "Search tools…", "ツールを検索…", "도구 검색…", "Buscar herramientas…", "Rechercher…", "Tools suchen…", "Buscar ferramentas…", "Поиск инструментов…", "ابحث عن أدوات…"],
+ "ready": ["可用", "Ready", "利用可能", "사용 가능", "Listo", "Prêt", "Bereit", "Pronto", "Готово", "جاهز"],
+ "need_model": ["需下载模型", "Model needed", "モデルが必要", "모델 필요", "Falta modelo", "Modèle requis", "Modell nötig", "Modelo necessário", "Нужна модель", "يلزم نموذج"],
+ "need_engine": ["需安装引擎", "Engine needed", "エンジンが必要", "엔진 필요", "Falta motor", "Moteur requis", "Engine nötig", "Motor necessário", "Нужен движок", "يلزم محرك"],
+ "too_heavy": ["配置不够", "Too heavy", "性能不足", "사양 부족", "Equipo insuficiente", "Trop lourd", "Zu schwer", "Pesado demais", "Слабое железо", "الجهاز غير كافٍ"],
+ "slow_ok": ["能跑·较慢", "Runs · slow", "動作·遅い", "실행·느림", "Funciona · lento", "Fonctionne · lent", "Läuft · langsam", "Funciona · lento", "Работает · медленно", "يعمل · بطيء"],
+ "open_tool": ["打开", "Open", "開く", "열기", "Abrir", "Ouvrir", "Öffnen", "Abrir", "Открыть", "افتح"],
+ "run": ["运行", "Run", "実行", "실행", "Ejecutar", "Lancer", "Ausführen", "Executar", "Запуск", "تشغيل"],
+ "input_ph": ["输入你的想法、文案或需求…", "Type your idea, text or request…", "アイデアや文章を入力…", "아이디어나 내용을 입력…", "Escribe tu idea o texto…", "Saisissez votre idée…", "Idee oder Text eingeben…", "Digite sua ideia…", "Введите идею или текст…", "اكتب فكرتك…"],
+ "result": ["结果", "Result", "結果", "결과", "Resultado", "Résultat", "Ergebnis", "Resultado", "Результат", "النتيجة"],
+ "copy": ["复制", "Copy", "コピー", "복사", "Copiar", "Copier", "Kopieren", "Copiar", "Копировать", "نسخ"],
+ "good": ["好用", "Good", "良い", "좋아요", "Bien", "Bien", "Gut", "Bom", "Хорошо", "جيد"],
+ "bad": ["不好用", "Not good", "微妙", "별로", "Mal", "Pas bien", "Schlecht", "Ruim", "Плохо", "غير جيد"],
+ "optimize_prompt": ["优化提示词", "Optimize prompt", "プロンプト最適化", "프롬프트 최적화", "Optimizar prompt", "Optimiser le prompt", "Prompt optimieren", "Otimizar prompt", "Улучшить промпт", "تحسين الموجّه"],
+ "model": ["模型", "Model", "モデル", "모델", "Modelo", "Modèle", "Modell", "Modelo", "Модель", "النموذج"],
+ "recommended": ["为你推荐", "Recommended for you", "おすすめ", "추천", "Recomendado", "Recommandé", "Empfohlen", "Recomendado", "Рекомендуется", "موصى به"],
+ "redetect": ["重新检测", "Re-detect", "再検出", "다시 감지", "Detectar de nuevo", "Redétecter", "Neu erkennen", "Detectar de novo", "Обновить", "إعادة الكشف"],
+ "memory": ["记忆", "Memory", "記憶", "기억", "Memoria", "Mémoire", "Gedächtnis", "Memória", "Память", "الذاكرة"],
+ "knowledge": ["知识库", "Knowledge", "知識", "지식", "Conocimiento", "Connaissances", "Wissen", "Conhecimento", "Знания", "المعرفة"],
+ "level": ["进化等级", "Evolution level", "進化レベル", "진화 레벨", "Nivel de evolución", "Niveau d'évolution", "Evolutionsstufe", "Nível de evolução", "Уровень эволюции", "مستوى التطور"],
+ "all_local": ["全部在本机运行，不上传", "Runs fully on this computer", "すべてローカル実行", "전부 로컬 실행", "Todo local", "Tout en local", "Alles lokal", "Tudo local", "Всё локально", "كل شيء محلي"],
+ "file_path": ["文件路径（视频/图片/音频）", "File path (video/image/audio)", "ファイルパス", "파일 경로", "Ruta del archivo", "Chemin du fichier", "Dateipfad", "Caminho do arquivo", "Путь к файлу", "مسار الملف"],
+ "back": ["返回", "Back", "戻る", "뒤로", "Atrás", "Retour", "Zurück", "Voltar", "Назад", "رجوع"],
+ "download_model": ["下载推荐模型", "Download model", "モデルを入手", "모델 다운로드", "Descargar modelo", "Télécharger le modèle", "Modell laden", "Baixar modelo", "Скачать модель", "تنزيل النموذج"],
+ "working": ["处理中…", "Working…", "処理中…", "처리 중…", "Procesando…", "En cours…", "Arbeitet…", "Processando…", "Обработка…", "جارٍ العمل…"],
+ "learned": ["已记住，下次更懂你", "Saved — smarter next time", "覚えました", "기억했어요", "Guardado", "Mémorisé", "Gespeichert", "Salvo", "Запомнено", "تم الحفظ"],
+}
+
+UI = {lang: {k: v[i] for k, v in _ROWS.items()} for i, lang in enumerate(LANGS)}
+
+
+def ui(lang=DEFAULT_LANG):
+    return UI[normalize_lang(lang)]

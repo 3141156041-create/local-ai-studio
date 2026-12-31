@@ -1,0 +1,564 @@
+{
+ "tools": [
+  {
+   "id": "chat",
+   "category": "create",
+   "name_zh": "AI聊天助手",
+   "name_en": "AI Chat",
+   "desc": "和本地大模型对话，记住你的偏好",
+   "engine": "llm",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}"
+  },
+  {
+   "id": "writing",
+   "category": "create",
+   "name_zh": "AI写作",
+   "name_en": "AI Writing",
+   "desc": "文案、文章、小说、剧本一键成稿",
+   "engine": "llm",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "请根据以下需求写一篇高质量中文稿件，结构清晰、有细节、不套话：\n{input}"
+  },
+  {
+   "id": "comic_drama",
+   "category": "create",
+   "name_zh": "AI漫剧",
+   "name_en": "AI Comic Drama",
+   "desc": "故事→分集分镜→画面提示词→竖屏成片",
+   "engine": "comic",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}"
+  },
+  {
+   "id": "video_script",
+   "category": "create",
+   "name_zh": "短视频脚本",
+   "name_en": "Video Script",
+   "desc": "钩子+分镜+口播稿+字幕文案",
+   "engine": "llm",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "为以下主题写一条短视频脚本：前3秒钩子、分镜表、口播稿、字幕、标题和标签：\n{input}"
+  },
+  {
+   "id": "title_tags",
+   "category": "create",
+   "name_zh": "标题与标签",
+   "name_en": "Titles & Tags",
+   "desc": "爆款标题、封面字、话题标签",
+   "engine": "llm",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "为以下内容生成10个标题、5个封面大字、15个话题标签：\n{input}"
+  },
+  {
+   "id": "translate",
+   "category": "create",
+   "name_zh": "AI翻译",
+   "name_en": "AI Translate",
+   "desc": "中英日韩等多语言互译，保留语气",
+   "engine": "llm",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "把以下内容翻译成目标语言（未说明则中英互译），只输出译文：\n{input}"
+  },
+  {
+   "id": "summarize",
+   "category": "create",
+   "name_zh": "摘要总结",
+   "name_en": "Summarize",
+   "desc": "长文、会议、视频字幕一键提炼",
+   "engine": "llm",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "总结以下内容：核心结论、要点列表、待办事项：\n{input}"
+  },
+  {
+   "id": "code",
+   "category": "create",
+   "name_zh": "代码助手",
+   "name_en": "Code Assistant",
+   "desc": "写代码、改bug、解释代码",
+   "engine": "llm",
+   "min_vram": 0,
+   "model_task": "code",
+   "template": "{input}"
+  },
+  {
+   "id": "prompt_opt",
+   "category": "create",
+   "name_zh": "提示词优化",
+   "name_en": "Prompt Optimizer",
+   "desc": "把粗糙想法变成专业提示词，越用越准",
+   "engine": "evolve",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}"
+  },
+  {
+   "id": "image_prompt",
+   "category": "image",
+   "name_zh": "绘画提示词",
+   "name_en": "Image Prompts",
+   "desc": "生成文生图/视频的专业提示词",
+   "engine": "llm",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "把以下想法扩写成文生图提示词：中英双版，含主体、场景、光线、风格、镜头：\n{input}"
+  },
+  {
+   "id": "text2image",
+   "category": "image",
+   "name_zh": "AI绘画",
+   "name_en": "Text to Image",
+   "desc": "本地文生图（需ComfyUI/SD引擎）",
+   "engine": "comfy",
+   "min_vram": 6,
+   "model_task": "image",
+   "template": "{input}"
+  },
+  {
+   "id": "remove_bg",
+   "category": "image",
+   "name_zh": "抠图去背景",
+   "name_en": "Remove Background",
+   "desc": "一键透明背景（需rembg）",
+   "engine": "rembg",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "upscale",
+   "category": "image",
+   "name_zh": "图片放大",
+   "name_en": "Image Upscale",
+   "desc": "高清放大修复（需Real-ESRGAN）",
+   "engine": "upscale",
+   "min_vram": 4,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "text2video",
+   "category": "video",
+   "name_zh": "AI生成视频",
+   "name_en": "Text to Video",
+   "desc": "本地文生视频（需ComfyUI+Wan/LTX）",
+   "engine": "comfy_video",
+   "min_vram": 8,
+   "model_task": "video",
+   "template": "{input}"
+  },
+  {
+   "id": "slideshow",
+   "category": "video",
+   "name_zh": "图片成片",
+   "name_en": "Images to Video",
+   "desc": "图片+字幕+配音合成竖屏视频，无需显卡",
+   "engine": "ffmpeg",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "trim",
+   "category": "video",
+   "name_zh": "视频裁剪",
+   "name_en": "Trim Video",
+   "desc": "剪掉片头片尾、截取片段",
+   "engine": "ffmpeg",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "merge",
+   "category": "video",
+   "name_zh": "视频合并",
+   "name_en": "Merge Videos",
+   "desc": "多段视频拼成一条",
+   "engine": "ffmpeg",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "compress",
+   "category": "video",
+   "name_zh": "压缩转格式",
+   "name_en": "Compress / Convert",
+   "desc": "减小体积、MP4/MOV/WebM互转",
+   "engine": "ffmpeg",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "vertical",
+   "category": "video",
+   "name_zh": "竖屏裁切",
+   "name_en": "Vertical 9:16",
+   "desc": "横屏一键变抖音/快手竖屏",
+   "engine": "ffmpeg",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "gif",
+   "category": "video",
+   "name_zh": "制作GIF",
+   "name_en": "Make GIF",
+   "desc": "视频片段转动图",
+   "engine": "ffmpeg",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "speed",
+   "category": "video",
+   "name_zh": "变速",
+   "name_en": "Speed Change",
+   "desc": "加速/慢动作",
+   "engine": "ffmpeg",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "subtitle",
+   "category": "video",
+   "name_zh": "AI字幕",
+   "name_en": "AI Subtitles",
+   "desc": "口播稿生成SRT字幕、字幕润色纠错",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}"
+  },
+  {
+   "id": "burn_subtitle",
+   "category": "video",
+   "name_zh": "字幕烧录",
+   "name_en": "Burn Subtitles",
+   "desc": "把SRT字幕压进画面",
+   "engine": "ffmpeg",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "cover",
+   "category": "video",
+   "name_zh": "提取封面",
+   "name_en": "Extract Cover",
+   "desc": "抽取任意一帧做封面",
+   "engine": "ffmpeg",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "highlight",
+   "category": "video",
+   "name_zh": "高光切片",
+   "name_en": "Highlight Clips",
+   "desc": "大模型读字幕，挑出最值得剪的片段",
+   "engine": "llm",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "以下是一段视频字幕，请挑出5个最有传播力的高光片段，给出起止时间和标题：\n{input}"
+  },
+  {
+   "id": "stt",
+   "category": "audio",
+   "name_zh": "语音转文字",
+   "name_en": "Speech to Text",
+   "desc": "录音/视频转字幕文稿（需Whisper）",
+   "engine": "whisper",
+   "min_vram": 0,
+   "model_task": "stt",
+   "template": "{input}"
+  },
+  {
+   "id": "tts",
+   "category": "audio",
+   "name_zh": "AI配音",
+   "name_en": "Text to Speech",
+   "desc": "文案转语音旁白",
+   "engine": "tts",
+   "min_vram": 0,
+   "model_task": "tts",
+   "template": "{input}"
+  },
+  {
+   "id": "extract_audio",
+   "category": "audio",
+   "name_zh": "提取音频",
+   "name_en": "Extract Audio",
+   "desc": "视频转MP3/WAV",
+   "engine": "ffmpeg",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "denoise",
+   "category": "audio",
+   "name_zh": "音频降噪",
+   "name_en": "Denoise Audio",
+   "desc": "去除环境噪音",
+   "engine": "ffmpeg",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "doc_qa",
+   "category": "office",
+   "name_zh": "文档问答",
+   "name_en": "Document Q&A",
+   "desc": "本地文档知识库，问什么答什么",
+   "engine": "evolve",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}"
+  },
+  {
+   "id": "meeting",
+   "category": "office",
+   "name_zh": "会议纪要",
+   "name_en": "Meeting Notes",
+   "desc": "录音文稿→纪要+待办",
+   "engine": "llm",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "把以下会议记录整理成纪要：结论、负责人、截止时间、待办清单：\n{input}"
+  },
+  {
+   "id": "mindmap",
+   "category": "office",
+   "name_zh": "思维导图大纲",
+   "name_en": "Mind Map Outline",
+   "desc": "主题→结构化大纲",
+   "engine": "llm",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "把以下主题展开成思维导图大纲（Markdown层级）：\n{input}"
+  },
+  {
+   "id": "ocr",
+   "category": "office",
+   "name_zh": "图片识字OCR",
+   "name_en": "OCR",
+   "desc": "截图/照片提取文字（需Tesseract）",
+   "engine": "ocr",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "vision",
+   "category": "office",
+   "name_zh": "看图理解",
+   "name_en": "Vision",
+   "desc": "本地视觉模型看图答题",
+   "engine": "llm_vision",
+   "min_vram": 6,
+   "model_task": "vision",
+   "template": "{input}"
+  }
+ ],
+ "models": {
+  "chat": [
+   [
+    "qwen2.5:14b",
+    14,
+    12,
+    24,
+    "中文最强档，写作漫剧脚本首选"
+   ],
+   [
+    "qwen2.5:7b",
+    7,
+    6,
+    12,
+    "中文均衡档，多数电脑流畅"
+   ],
+   [
+    "llama3.1:8b",
+    8,
+    6,
+    12,
+    "英文与通用推理"
+   ],
+   [
+    "gemma3:4b",
+    4,
+    4,
+    8,
+    "轻量档，老电脑也能跑"
+   ],
+   [
+    "qwen2.5:3b",
+    3,
+    3,
+    6,
+    "极速档"
+   ]
+  ],
+  "code": [
+   [
+    "qwen2.5-coder:14b",
+    14,
+    12,
+    24,
+    "代码强档"
+   ],
+   [
+    "qwen2.5-coder:7b",
+    7,
+    6,
+    12,
+    "代码均衡档"
+   ],
+   [
+    "deepseek-coder-v2:16b",
+    16,
+    12,
+    24,
+    "代码推理"
+   ]
+  ],
+  "vision": [
+   [
+    "qwen2.5vl:7b",
+    7,
+    8,
+    16,
+    "看图理解中文强"
+   ],
+   [
+    "llava:7b",
+    7,
+    6,
+    12,
+    "经典视觉模型"
+   ],
+   [
+    "gemma3:4b",
+    4,
+    4,
+    8,
+    "轻量多模态"
+   ]
+  ],
+  "embed": [
+   [
+    "bge-m3",
+    0.6,
+    2,
+    4,
+    "中文知识库检索"
+   ],
+   [
+    "nomic-embed-text",
+    0.1,
+    1,
+    2,
+    "轻量向量"
+   ]
+  ],
+  "image": [
+   [
+    "flux1-schnell (ComfyUI)",
+    12,
+    12,
+    24,
+    "画质最好，需ComfyUI"
+   ],
+   [
+    "sdxl-turbo (ComfyUI)",
+    6,
+    8,
+    16,
+    "速度快，需ComfyUI"
+   ],
+   [
+    "sd1.5 (ComfyUI)",
+    1,
+    4,
+    8,
+    "老显卡可跑"
+   ]
+  ],
+  "video": [
+   [
+    "wan2.1-14b (ComfyUI)",
+    14,
+    24,
+    48,
+    "本地文生视频强档"
+   ],
+   [
+    "wan2.1-1.3b (ComfyUI)",
+    1.3,
+    8,
+    16,
+    "8GB显存可跑"
+   ],
+   [
+    "ltx-video (ComfyUI)",
+    2,
+    8,
+    16,
+    "速度快"
+   ]
+  ],
+  "stt": [
+   [
+    "whisper-medium",
+    0.8,
+    4,
+    8,
+    "中文识别准"
+   ],
+   [
+    "whisper-small",
+    0.2,
+    2,
+    4,
+    "均衡档"
+   ],
+   [
+    "whisper-tiny",
+    0.04,
+    1,
+    2,
+    "极速档"
+   ]
+  ],
+  "tts": [
+   [
+    "piper (本地)",
+    0.1,
+    0,
+    2,
+    "轻量离线配音"
+   ],
+   [
+    "cosyvoice (本地)",
+    0.5,
+    6,
+    12,
+    "中文情感配音"
+   ]
+  ]
+ }
+}

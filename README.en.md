@@ -1,0 +1,39 @@
+# Local AI Studio
+
+An AI toolbox that runs on your local large model: **video editing,
+video generation, AI comic drama, and mainstream AI features** — fully
+on-device. It auto-detects your hardware and installed models, marks
+every tool Ready / Model needed / Engine needed / Too heavy, and
+recommends models that fit your computer.
+
+## Download
+
+Grab the installer from
+[Releases](https://github.com/3141156041-create/local-ai-studio/releases)
+and double-click — clean minimal window, no Python needed.
+From source: `start-windows.bat` / `start-mac.command` / `./start-linux.sh`.
+
+## Features (34 tools)
+
+Create (chat, writing, comic drama, scripts, translation, code),
+Video (text-to-video via ComfyUI, trim, merge, compress, vertical 9:16,
+GIF, subtitles, highlights), Image (text-to-image, background removal,
+upscale), Audio (speech-to-text, TTS, denoise), Productivity
+(document Q&A, meeting notes, OCR, vision).
+
+Honest note: image/video generation needs a local engine such as
+ComfyUI plus its models; the studio detects it, recommends fitting
+models and writes prompts. Editing runs for real via ffmpeg; LLM tools
+run via local Ollama.
+
+## Memory & Evolution — smarter the more you use it
+
+Memory of your preferences, feedback learning with distilled rules,
+prompt optimization from your best samples, a local knowledge base
+(RAG), and visible evolution levels. All data stays in
+`~/.local-ai-studio/`, exportable/importable.
+
+10 languages: Chinese, English, Japanese, Korean, Spanish, French,
+German, Portuguese, Russian, Arabic (RTL).
+
+Sponsor: https://afdian.com/a/musediary

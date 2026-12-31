@@ -1,0 +1,112 @@
+"""命令行：detect / tools / recommend / ask / srt / remember / serve。"""
+import argparse
+import json
+import sys
+
+from . import __version__, engines
+from .catalog import TOOLS, best_model, recommend_models
+from .evolve import Evolve
+from .hardware import detect
+from .i18n import LANGS, normalize_lang, ui
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="local-ai-studio",
+        description="本地AI工具箱：剪辑/生成视频/AI漫剧/记忆进化，"
+                    "适配本地大模型")
+    parser.add_argument("--version", action="version",
+                        version=f"local-ai-studio {__version__}")
+    parser.add_argument("--lang", default="zh-CN", choices=LANGS)
+    sub = parser.add_subparsers(dest="cmd")
+    sub.add_parser("detect")
+    sub.add_parser("tools")
+    p = sub.add_parser("recommend")
+    p.add_argument("--task", default="chat")
+    p = sub.add_parser("ask")
+    p.add_argument("text", nargs="+")
+    p.add_argument("--tool", default="chat")
+    p = sub.add_parser("srt")
+    p.add_argument("text", nargs="+")
+    p = sub.add_parser("remember")
+    p.add_argument("text", nargs="+")
+    p = sub.add_parser("knowledge")
+    p.add_argument("title")
+    p.add_argument("text", nargs="+")
+    sub.add_parser("evolve")
+    p = sub.add_parser("serve")
+    p.add_argument("--port", type=int, default=8766)
+    args = parser.parse_args(argv)
+    lang = normalize_lang(args.lang)
+    t = ui(lang)
+
+    if not args.cmd:
+        from .webui import main as web_main
+        return web_main()
+
+    if args.cmd == "detect":
+        hw = detect()
+        eng = engines.detect_engines()
+        print(f"{hw.model} | {hw.cpu} | {hw.cpu_cores}核 | "
+              f"RAM {hw.ram_gb}GB | {hw.gpu} {hw.effective_vram}GB | "
+              f"磁盘可用 {hw.disk_free_gb}GB")
+        print("引擎:", json.dumps({k: v for k, v in eng.items()},
+                                   ensure_ascii=False))
+        rec = best_model(hw, "chat", eng["ollama_models"])
+        if rec:
+            print(f"{t['recommended']}: {rec['tag']}（{rec['note']}）")
+        return 0
+
+    if args.cmd == "tools":
+        hw = detect()
+        eng = engines.detect_engines()
+        for tool in TOOLS:
+            st, note = engines.tool_status(tool, hw, eng)
+            name = tool["name_zh"] if lang == "zh-CN" else tool["name_en"]
+            print(f"[{t.get(st, st)}] {name} — {tool['desc']}"
+                  + (f"（{note}）" if note else ""))
+        return 0
+
+    if args.cmd == "recommend":
+        hw = detect()
+        for m in recommend_models(hw, args.task):
+            print(f"{m['tag']}: {m['tier']} 显存≥{m['need_vram']}GB "
+                  f"内存≥{m['need_ram']}GB {m['note']}")
+        return 0
+
+    if args.cmd == "ask":
+        from .webui import run_tool
+        result = run_tool(args.tool, " ".join(args.text), lang=lang)
+        print(result["result"])
+        return 0
+
+    if args.cmd == "srt":
+        print(engines.srt_from_script(" ".join(args.text)))
+        return 0
+
+    ev = Evolve()
+    if args.cmd == "remember":
+        ev.remember(" ".join(args.text))
+        print(t["learned"], ev.level())
+        return 0
+    if args.cmd == "knowledge":
+        n = ev.add_knowledge(args.title, " ".join(args.text))
+        print(f"已入库 {n} 段", ev.level())
+        return 0
+    if args.cmd == "evolve":
+        print(json.dumps(ev.level(), ensure_ascii=False))
+        return 0
+    if args.cmd == "serve":
+        from .webui import make_server
+        server = make_server(args.port)
+        print(f"http://127.0.0.1:{args.port}/")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
