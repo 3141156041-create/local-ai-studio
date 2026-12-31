@@ -76,6 +76,8 @@ _ROWS = {
  "subtitles": ["字幕", "Subtitles", "字幕", "자막", "Subtítulos", "Sous-titres", "Untertitel", "Legendas", "Субтитры", "الترجمة"],
  "split_clip": ["在播放头分割", "Split at playhead", "再生位置で分割", "재생 위치에서 분할", "Dividir aquí", "Diviser ici", "Hier teilen", "Dividir aqui", "Разрезать здесь", "تقسيم هنا"],
  "delete_clip": ["删除片段", "Delete clip", "クリップを削除", "클립 삭제", "Eliminar clip", "Supprimer le clip", "Clip löschen", "Excluir clipe", "Удалить клип", "حذف المقطع"],
+ "painter": ["专业绘画", "Pro Painter", "プロ描画", "프로 페인팅", "Pintura pro", "Peinture pro", "Pro-Malen", "Pintura pro", "Про-рисование", "الرسم الاحترافي"],
+ "layers": ["图层", "Layers", "レイヤー", "레이어", "Capas", "Calques", "Ebenen", "Camadas", "Слои", "الطبقات"],
  "add_text": ["添加文字", "Add text", "テキスト追加", "텍스트 추가", "Añadir texto", "Ajouter du texte", "Text hinzufügen", "Adicionar texto", "Добавить текст", "إضافة نص"],
 }
 

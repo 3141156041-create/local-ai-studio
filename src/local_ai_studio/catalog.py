@@ -27,6 +27,7 @@ _TOOLS = [
  ("image_prompt", "image", "绘画提示词", "Image Prompts", "生成文生图/视频的专业提示词", "llm", 0, "chat",
   "把以下想法扩写成文生图提示词：中英双版，含主体、场景、光线、风格、镜头：\n{input}"),
  ("text2image", "image", "AI绘画", "Text to Image", "本地文生图（需ComfyUI/SD引擎）", "comfy", 6, "image", "{input}"),
+ ("pro_painter", "image", "专业绘画", "Pro Painter", "图层·笔刷·AI生成·局部重绘·修图，全能绘画", "builtin", 0, "image", "{input}"),
  ("remove_bg", "image", "抠图去背景", "Remove Background", "一键透明背景（需rembg）", "rembg", 0, "", "{input}"),
  ("upscale", "image", "图片放大", "Image Upscale", "高清放大修复（需Real-ESRGAN）", "upscale", 4, "", "{input}"),
  ("pro_editor", "video", "专业剪辑", "Pro Video Editor", "多轨时间线·转场特效·调色·字幕·音频混音，媲美市面剪辑软件", "ffmpeg", 0, "", "{input}"),

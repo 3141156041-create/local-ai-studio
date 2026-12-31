@@ -13,7 +13,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import ai_edit, editor as editor_engine
+from . import ai_edit, editor as editor_engine, painter
 from . import engines
 from .app_html import HTML
 from .catalog import TOOL_BY_ID, TOOLS, best_model
@@ -116,6 +116,10 @@ def run_tool(tool_id, user_input, file_path="", lang=DEFAULT_LANG):
         out.write_text(srt, encoding="utf-8")
         return {"result": srt + f"\n已保存：{out}", "model": ""}
 
+    if tool_id == "pro_painter":
+        return {"result": "请点左侧「专业绘画」进入图层画布：笔刷、图层、"
+                          "AI 生成（文生图/图生图/局部重绘）与修图都在里面。",
+                "model": "builtin"}
     if tool_id == "pro_editor":
         return {"result": "请点左侧「专业剪辑」进入多轨时间线编辑器："
                           "拖拽片段、转场、调色、字幕、音乐混音后一键导出。",
@@ -346,6 +350,35 @@ class Handler(BaseHTTPRequestHandler):
                     project, msg = ai_edit.ai_comic(project, text)
                     result = {"project": project, "message": msg,
                               "auto_export": True}
+            elif self.path == "/api/painter/demo":
+                result = {"project": painter.demo_project(
+                    int(body.get("width") or 1024),
+                    int(body.get("height") or 1024))}
+            elif self.path == "/api/painter/validate":
+                result = {"errors": painter.validate_project(
+                    body.get("project") or {})}
+            elif self.path == "/api/painter/flatten":
+                out = painter.flatten_project(body.get("project") or {})
+                result = {"out": out, "image": painter.encode_data_url(
+                    Path(out).read_bytes())}
+            elif self.path == "/api/painter/filter":
+                result = {"image": painter.apply_filter(
+                    body.get("image", ""), body.get("filter", ""),
+                    body.get("params") or {})}
+            elif self.path == "/api/painter/resize":
+                result = {"image": painter.resize_image(
+                    body.get("image", ""), body.get("scale", 2),
+                    int(body.get("width") or 0),
+                    int(body.get("height") or 0))}
+            elif self.path == "/api/painter/ai":
+                image, engine = painter.ai_generate(
+                    body.get("prompt", ""), body.get("mode", "txt2img"),
+                    body.get("negative", ""), body.get("style", "none"),
+                    body.get("width", 1024), body.get("height", 1024),
+                    body.get("steps", 25), body.get("cfg", 7),
+                    body.get("seed", -1), body.get("denoise", 0.65),
+                    body.get("init_image", ""), body.get("mask", ""))
+                result = {"image": image, "engine": engine}
             elif self.path == "/api/editor/render":
                 project = body.get("project") or {}
                 errors = editor_engine.validate(project)

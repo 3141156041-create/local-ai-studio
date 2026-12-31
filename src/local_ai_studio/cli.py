@@ -16,7 +16,7 @@ from .i18n import LANGS, normalize_lang, ui
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="local-ai-studio",
-        description="本地AI工具箱：剪辑/生成视频/AI漫剧/记忆进化，"
+        description="本地AI工具箱：剪辑/绘画/生成视频/AI漫剧/记忆进化，"
                     "适配本地大模型")
     parser.add_argument("--version", action="version",
                         version=f"local-ai-studio {__version__}")
@@ -41,6 +41,11 @@ def main(argv=None):
     p.add_argument("action", choices=["demo", "render", "probe", "auto"])
     p.add_argument("target", nargs="?", default="")
     p.add_argument("--out", default="")
+    p = sub.add_parser("paint")
+    p.add_argument("action", choices=["demo", "filters", "ai"])
+    p.add_argument("text", nargs="*", default=[])
+    p.add_argument("--out", default="")
+    p.add_argument("--style", default="none")
     p = sub.add_parser("serve")
     p.add_argument("--port", type=int, default=8766)
     args = parser.parse_args(argv)
@@ -122,6 +127,25 @@ def main(argv=None):
                             on_progress=lambda x: print(f"\r{x:.0%}",
                                                         end=""))
         print("\n完成:", out)
+        return 0
+    if args.cmd == "paint":
+        from . import painter
+        if args.action == "filters":
+            print("笔刷:", " ".join(painter.BRUSHES))
+            print("混合:", " ".join(painter.BLEND_MODES))
+            print("滤镜:", " ".join(painter.FILTERS))
+            print("风格:", " ".join(painter.STYLES))
+            return 0
+        if args.action == "demo":
+            out = painter.flatten_project(painter.demo_project(),
+                                          args.out or None)
+            print("完成:", out)
+            return 0
+        image, engine = painter.ai_generate(" ".join(args.text),
+                                            style=args.style)
+        out = args.out or str(engines.output_dir() / "ai-painting.png")
+        Path(out).write_bytes(painter.decode_data_url(image))
+        print(f"完成（{engine}）:", out)
         return 0
     if args.cmd == "serve":
         from .webui import make_server

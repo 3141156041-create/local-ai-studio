@@ -122,6 +122,17 @@
    "template": "{input}"
   },
   {
+   "id": "pro_painter",
+   "category": "image",
+   "name_zh": "专业绘画",
+   "name_en": "Pro Painter",
+   "desc": "图层·笔刷·AI生成·局部重绘·修图，全能绘画",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "image",
+   "template": "{input}"
+  },
+  {
    "id": "remove_bg",
    "category": "image",
    "name_zh": "抠图去背景",
@@ -140,6 +151,17 @@
    "desc": "高清放大修复（需Real-ESRGAN）",
    "engine": "upscale",
    "min_vram": 4,
+   "model_task": "",
+   "template": "{input}"
+  },
+  {
+   "id": "pro_editor",
+   "category": "video",
+   "name_zh": "专业剪辑",
+   "name_en": "Pro Video Editor",
+   "desc": "多轨时间线·转场特效·调色·字幕·音频混音，媲美市面剪辑软件",
+   "engine": "ffmpeg",
+   "min_vram": 0,
    "model_task": "",
    "template": "{input}"
   },

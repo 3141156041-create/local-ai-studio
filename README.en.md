@@ -13,11 +13,11 @@ Grab the installer from
 and double-click — clean minimal window, no Python needed.
 From source: `start-windows.bat` / `start-mac.command` / `./start-linux.sh`.
 
-## Features (34 tools)
+## Features (36 tools)
 
 Create (chat, writing, comic drama, scripts, translation, code),
 Video (text-to-video via ComfyUI, trim, merge, compress, vertical 9:16,
-GIF, subtitles, highlights), Image (text-to-image, background removal,
+GIF, subtitles, highlights), Image (pro painter with layers/brushes/AI generation/retouch, text-to-image, background removal,
 upscale), Audio (speech-to-text, TTS, denoise), Productivity
 (document Q&A, meeting notes, OCR, vision).
 
@@ -46,3 +46,13 @@ mastering, aspect/fps/codec export presets with progress. AI linkage:
 auto rough-cut (silence + scene detection), AI subtitles (script or
 Whisper), AI voice-over (offline system TTS), and one-click AI comic
 drama (story -> storyboard -> vertical film with subtitles and narration).
+
+## Pro Painter × AI Generation (v0.3.0)
+
+Layers (blend modes, opacity, lock, merge, project save/load), 18 tools
+(brush/pencil/marker/watercolor/airbrush/eraser/clone/smudge/fill/text/
+selection, pressure support, undo/redo), AI text-to-image / image-to-image /
+inpainting with painted mask and 10 style presets via local ComfyUI or SD
+WebUI (results land on a new layer), and retouch filters (adjust, auto
+enhance, blur, sharpen, sepia, posterize, vignette, denoise, sketch...).
+Export PNG/JPG/WebP. A 4-layer demo painting loads in one click.

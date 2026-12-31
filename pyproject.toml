@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "local-ai-studio"
-version = "0.1.0"
+version = "0.3.0"
 description = "本地模型AI工具箱：剪辑、生成视频、AI漫剧、市面AI功能，记忆进化越用越聪明，适配本地大模型"
 requires-python = ">=3.9"
 license = { text = "MIT" }
