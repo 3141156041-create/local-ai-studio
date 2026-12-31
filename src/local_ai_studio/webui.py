@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-aa82846e-f005999f
 """简约桌面窗口：本机服务 + 应用模式窗口，关窗自动退出，不闪退。"""
 import json
 import os
@@ -11,6 +13,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from . import ai_edit, editor as editor_engine
 from . import engines
 from .app_html import HTML
 from .catalog import TOOL_BY_ID, TOOLS, best_model
@@ -28,6 +31,30 @@ _ICON_SVG = (
 _hw = None
 _evolve = None
 _last_ping = time.time()
+_render_jobs = {}
+_MEDIA_TYPES = {".mp4": "video/mp4", ".mov": "video/quicktime",
+                ".webm": "video/webm", ".mkv": "video/x-matroska",
+                ".mp3": "audio/mpeg", ".wav": "audio/wav",
+                ".m4a": "audio/mp4", ".jpg": "image/jpeg",
+                ".jpeg": "image/jpeg", ".png": "image/png",
+                ".webp": "image/webp", ".gif": "image/gif"}
+
+
+def start_render(project):
+    job_id = str(int(time.time() * 1000))
+    job = {"progress": 0.0, "done": False, "out": "", "error": ""}
+    _render_jobs[job_id] = job
+
+    def work():
+        try:
+            job["out"] = editor_engine.render(
+                project, on_progress=lambda p: job.update(progress=p))
+        except Exception as exc:
+            job["error"] = str(exc)
+        job["done"] = True
+
+    threading.Thread(target=work, daemon=True).start()
+    return job_id
 
 
 def evolve():
@@ -88,6 +115,11 @@ def run_tool(tool_id, user_input, file_path="", lang=DEFAULT_LANG):
         out = engines.output_dir() / "subtitles.srt"
         out.write_text(srt, encoding="utf-8")
         return {"result": srt + f"\n已保存：{out}", "model": ""}
+
+    if tool_id == "pro_editor":
+        return {"result": "请点左侧「专业剪辑」进入多轨时间线编辑器："
+                          "拖拽片段、转场、调色、字幕、音乐混音后一键导出。",
+                "model": "ffmpeg"}
 
     if tool["engine"] == "ffmpeg":
         op = {"trim": "trim", "merge": "merge", "compress": "compress",
@@ -195,19 +227,72 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _send_file(self, file_path):
+        p = Path(file_path)
+        ctype = _MEDIA_TYPES.get(p.suffix.lower())
+        if not ctype or not p.is_file():
+            self._send(404, json.dumps({"error": "not found"}))
+            return
+        size = p.stat().st_size
+        start, end = 0, size - 1
+        rng = self.headers.get("Range", "")
+        if rng.startswith("bytes="):
+            lo, _, hi = rng[6:].partition("-")
+            start = int(lo) if lo else 0
+            end = int(hi) if hi else size - 1
+            end = min(end, size - 1)
+        self.send_response(206 if rng else 200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(end - start + 1))
+        if rng:
+            self.send_header("Content-Range",
+                             f"bytes {start}-{end}/{size}")
+        self.end_headers()
+        with p.open("rb") as fh:
+            fh.seek(start)
+            remaining = end - start + 1
+            while remaining > 0:
+                chunk = fh.read(min(262144, remaining))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
+
     def do_GET(self):
         global _last_ping
         path = urllib.parse.urlparse(self.path)
-        if path.path == "/":
-            self._send(200, render_html(), "text/html; charset=utf-8")
-        elif path.path == "/api/ping":
-            _last_ping = time.time()
-            self._send(200, "{}")
-        elif path.path == "/api/status":
-            refresh = "refresh=1" in path.query
-            self._send(200, json.dumps(status(refresh), ensure_ascii=False))
-        else:
-            self._send(404, json.dumps({"error": "not found"}))
+        query = urllib.parse.parse_qs(path.query)
+        try:
+            if path.path == "/":
+                self._send(200, render_html(), "text/html; charset=utf-8")
+            elif path.path == "/api/ping":
+                _last_ping = time.time()
+                self._send(200, "{}")
+            elif path.path == "/api/status":
+                refresh = "refresh=1" in path.query
+                self._send(200, json.dumps(status(refresh),
+                                           ensure_ascii=False))
+            elif path.path == "/api/media":
+                self._send_file(query.get("path", [""])[0])
+            elif path.path == "/api/thumb":
+                self._send_file(editor_engine.thumbnail(
+                    query.get("path", [""])[0],
+                    float(query.get("at", ["0.5"])[0])))
+            elif path.path == "/api/wave":
+                self._send_file(editor_engine.waveform(
+                    query.get("path", [""])[0]))
+            elif path.path == "/api/editor/job":
+                job = _render_jobs.get(query.get("id", [""])[0])
+                if job is None:
+                    self._send(404, json.dumps({"error": "job not found"}))
+                else:
+                    self._send(200, json.dumps(job, ensure_ascii=False))
+            else:
+                self._send(404, json.dumps({"error": "not found"}))
+        except Exception as exc:
+            self._send(400, json.dumps({"error": str(exc)},
+                                       ensure_ascii=False))
 
     def do_POST(self):
         try:
@@ -234,6 +319,39 @@ class Handler(BaseHTTPRequestHandler):
                 result = {"ok": True, "chunks": n, "evolve": ev.level()}
             elif self.path == "/api/pull":
                 result = {"status": engines.ollama_pull(body.get("tag", ""))}
+            elif self.path == "/api/editor/probe":
+                result = editor_engine.probe(body.get("path", ""))
+            elif self.path == "/api/editor/demo":
+                result = {"project": editor_engine.demo_project()}
+            elif self.path == "/api/editor/validate":
+                project = body.get("project") or {}
+                result = {"errors": editor_engine.validate(project),
+                          "duration": editor_engine.project_duration(project)}
+            elif self.path in ("/api/editor/ai-auto",
+                               "/api/editor/ai-subtitle",
+                               "/api/editor/ai-voice",
+                               "/api/editor/ai-comic"):
+                project = body.get("project") or {}
+                text = body.get("input", "")
+                if self.path.endswith("ai-auto"):
+                    project, msg = ai_edit.auto_edit(project)
+                    result = {"project": project, "message": msg}
+                elif self.path.endswith("ai-subtitle"):
+                    project, msg = ai_edit.ai_subtitle(project, text)
+                    result = {"project": project, "message": msg}
+                elif self.path.endswith("ai-voice"):
+                    project, msg = ai_edit.ai_voice(project, text)
+                    result = {"project": project, "message": msg}
+                else:
+                    project, msg = ai_edit.ai_comic(project, text)
+                    result = {"project": project, "message": msg,
+                              "auto_export": True}
+            elif self.path == "/api/editor/render":
+                project = body.get("project") or {}
+                errors = editor_engine.validate(project)
+                if errors:
+                    raise ValueError("；".join(errors))
+                result = {"job": start_render(project)}
             else:
                 self._send(404, json.dumps({"error": "not found"}))
                 return

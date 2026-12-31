@@ -1,6 +1,9 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-aa82846e-f005999f
 """命令行：detect / tools / recommend / ask / srt / remember / serve。"""
 import argparse
 import json
+from pathlib import Path
 import sys
 
 from . import __version__, engines
@@ -34,6 +37,10 @@ def main(argv=None):
     p.add_argument("title")
     p.add_argument("text", nargs="+")
     sub.add_parser("evolve")
+    p = sub.add_parser("edit")
+    p.add_argument("action", choices=["demo", "render", "probe", "auto"])
+    p.add_argument("target", nargs="?", default="")
+    p.add_argument("--out", default="")
     p = sub.add_parser("serve")
     p.add_argument("--port", type=int, default=8766)
     args = parser.parse_args(argv)
@@ -95,6 +102,26 @@ def main(argv=None):
         return 0
     if args.cmd == "evolve":
         print(json.dumps(ev.level(), ensure_ascii=False))
+        return 0
+    if args.cmd == "edit":
+        from . import ai_edit, editor
+        if args.action == "demo":
+            project = editor.demo_project()
+            print(json.dumps(project, ensure_ascii=False, indent=1))
+            return 0
+        if args.action == "probe":
+            print(json.dumps(editor.probe(args.target),
+                             ensure_ascii=False))
+            return 0
+        project = json.loads(Path(args.target).read_text(encoding="utf-8")) \
+            if args.target.endswith(".json") else editor.demo_project()
+        if args.action == "auto":
+            project, msg = ai_edit.auto_edit(project)
+            print(msg)
+        out = editor.render(project, args.out or None,
+                            on_progress=lambda x: print(f"\r{x:.0%}",
+                                                        end=""))
+        print("\n完成:", out)
         return 0
     if args.cmd == "serve":
         from .webui import make_server

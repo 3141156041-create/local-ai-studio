@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-aa82846e-f005999f
 """引擎层：Ollama 大模型 / ffmpeg 剪辑 / ComfyUI / 字幕 / 漫剧成片。
 
 零依赖。检测不到的引擎如实报告并给安装引导，绝不假装能跑。

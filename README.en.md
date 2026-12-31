@@ -37,3 +37,12 @@ prompt optimization from your best samples, a local knowledge base
 German, Portuguese, Russian, Arabic (RTL).
 
 Sponsor: https://afdian.com/a/musediary
+
+## Pro Editor × AI (v0.2.0)
+
+Multi-track timeline (picture-in-picture / main / text / music / voice),
+27 transitions, color grades, SRT subtitles, audio mixing with loudness
+mastering, aspect/fps/codec export presets with progress. AI linkage:
+auto rough-cut (silence + scene detection), AI subtitles (script or
+Whisper), AI voice-over (offline system TTS), and one-click AI comic
+drama (story -> storyboard -> vertical film with subtitles and narration).

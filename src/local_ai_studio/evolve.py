@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-aa82846e-f005999f
 """进化系统：记忆、反馈学习、提示优化、知识积累——越用越聪明。
 
 全部存本机 JSON（默认 ~/.local-ai-studio/evolve.json），不上传。

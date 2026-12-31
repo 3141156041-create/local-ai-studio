@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-aa82846e-f005999f
 """10 大语言界面文案。工具名中英双语，其余语言回退英文。"""
 LANGS = ["zh-CN", "en", "ja", "ko", "es", "fr", "de", "pt", "ru", "ar"]
 DEFAULT_LANG = "zh-CN"
@@ -63,6 +65,18 @@ _ROWS = {
  "download_model": ["下载推荐模型", "Download model", "モデルを入手", "모델 다운로드", "Descargar modelo", "Télécharger le modèle", "Modell laden", "Baixar modelo", "Скачать модель", "تنزيل النموذج"],
  "working": ["处理中…", "Working…", "処理中…", "처리 중…", "Procesando…", "En cours…", "Arbeitet…", "Processando…", "Обработка…", "جارٍ العمل…"],
  "learned": ["已记住，下次更懂你", "Saved — smarter next time", "覚えました", "기억했어요", "Guardado", "Mémorisé", "Gespeichert", "Salvo", "Запомнено", "تم الحفظ"],
+ "editor": ["专业剪辑", "Pro Editor", "プロ編集", "프로 편집", "Editor pro", "Éditeur pro", "Pro-Editor", "Editor pro", "Про-редактор", "المحرر الاحترافي"],
+ "media_bin": ["素材库", "Media", "素材", "미디어", "Medios", "Médias", "Medien", "Mídia", "Медиа", "الوسائط"],
+ "add_media": ["添加素材", "Add media", "素材を追加", "미디어 추가", "Añadir medio", "Ajouter un média", "Medium hinzufügen", "Adicionar mídia", "Добавить медиа", "إضافة وسائط"],
+ "load_demo": ["载入示例工程", "Load demo project", "サンプルを開く", "예제 열기", "Cargar ejemplo", "Charger l'exemple", "Demo laden", "Carregar exemplo", "Открыть пример", "فتح المثال"],
+ "export_video": ["导出成片", "Export", "書き出し", "내보내기", "Exportar", "Exporter", "Exportieren", "Exportar", "Экспорт", "تصدير"],
+ "inspector": ["属性", "Inspector", "プロパティ", "속성", "Propiedades", "Propriétés", "Eigenschaften", "Propriedades", "Свойства", "الخصائص"],
+ "transition": ["转场", "Transition", "トランジション", "전환", "Transición", "Transition", "Übergang", "Transição", "Переход", "انتقال"],
+ "grade": ["调色", "Color grade", "カラー", "색보정", "Color", "Étalonnage", "Farbkorrektur", "Cor", "Цветокоррекция", "تصحيح الألوان"],
+ "subtitles": ["字幕", "Subtitles", "字幕", "자막", "Subtítulos", "Sous-titres", "Untertitel", "Legendas", "Субтитры", "الترجمة"],
+ "split_clip": ["在播放头分割", "Split at playhead", "再生位置で分割", "재생 위치에서 분할", "Dividir aquí", "Diviser ici", "Hier teilen", "Dividir aqui", "Разрезать здесь", "تقسيم هنا"],
+ "delete_clip": ["删除片段", "Delete clip", "クリップを削除", "클립 삭제", "Eliminar clip", "Supprimer le clip", "Clip löschen", "Excluir clipe", "Удалить клип", "حذف المقطع"],
+ "add_text": ["添加文字", "Add text", "テキスト追加", "텍스트 추가", "Añadir texto", "Ajouter du texte", "Text hinzufügen", "Adicionar texto", "Добавить текст", "إضافة نص"],
 }
 
 UI = {lang: {k: v[i] for k, v in _ROWS.items()} for i, lang in enumerate(LANGS)}

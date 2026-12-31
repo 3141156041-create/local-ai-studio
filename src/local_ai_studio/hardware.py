@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-aa82846e-f005999f
 """硬件自动检测：CPU / 内存 / 显卡 / 显存 / 磁盘，跨三系统，零依赖。
 
 修「自动检测不能用」（窗口版 exe 上尤其明显）：

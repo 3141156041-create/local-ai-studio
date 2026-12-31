@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-aa82846e-f005999f
 """工具与模型目录：市面主流 AI 功能，按本机能力适配。
 
 engine: llm=本地大模型(Ollama) / ffmpeg=剪辑引擎 / comfy=ComfyUI或SD /
@@ -27,6 +29,7 @@ _TOOLS = [
  ("text2image", "image", "AI绘画", "Text to Image", "本地文生图（需ComfyUI/SD引擎）", "comfy", 6, "image", "{input}"),
  ("remove_bg", "image", "抠图去背景", "Remove Background", "一键透明背景（需rembg）", "rembg", 0, "", "{input}"),
  ("upscale", "image", "图片放大", "Image Upscale", "高清放大修复（需Real-ESRGAN）", "upscale", 4, "", "{input}"),
+ ("pro_editor", "video", "专业剪辑", "Pro Video Editor", "多轨时间线·转场特效·调色·字幕·音频混音，媲美市面剪辑软件", "ffmpeg", 0, "", "{input}"),
  ("text2video", "video", "AI生成视频", "Text to Video", "本地文生视频（需ComfyUI+Wan/LTX）", "comfy_video", 8, "video", "{input}"),
  ("slideshow", "video", "图片成片", "Images to Video", "图片+字幕+配音合成竖屏视频，无需显卡", "ffmpeg", 0, "", "{input}"),
  ("trim", "video", "视频裁剪", "Trim Video", "剪掉片头片尾、截取片段", "ffmpeg", 0, "", "{input}"),

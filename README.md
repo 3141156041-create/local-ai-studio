@@ -60,3 +60,25 @@ local-ai-studio --lang en tools        # 10大语言
 Deutsch、Português、Русский、العربية（阿拉伯文 RTL）。
 
 赞助支持：https://afdian.com/a/musediary
+
+## 专业剪辑 × AI 联动（v0.2.0）
+
+左侧「专业剪辑」进入多轨时间线编辑器，媲美市面剪辑软件的核心流程：
+
+- **多轨时间线**：V2 画中画 / V1 主轨 / T1 文字 / A1 音乐 / A2 配音，拖动移动、拖边缘裁剪、播放头分割、复制/删除、缩放、实时预览
+- **转场特效**：淡入淡出、溶解、擦除、滑动、圆形开合等 27 种，时长可调，音频同步交叉淡化
+- **调色**：鲜艳/胶片/暖/冷/黑白/复古/青橙等预设 + 亮度/对比度/饱和度
+- **字幕**：SRT 字幕轨烧录，字号/颜色/描边/位置可调；文字轨任意位置样式
+- **音频**：每轨音量、淡入淡出、音乐/配音混音、母带响度标准化（-14 LUFS）
+- **导出**：16:9/9:16/1:1/4:5/21:9、24/30/60fps、H.264/H.265、画质档位、进度条
+- **AI 自动剪辑**：静音检测去停顿 + 场景检测按镜头切分，自动加转场调色
+- **AI 字幕**：口播稿生成 SRT，或 Whisper 语音识别，自动挂字幕轨
+- **AI 配音**：系统离线语音（Windows SAPI/macOS say/Piper/eSpeak）生成旁白进配音轨
+- **AI 漫剧一键成片**：故事→本地大模型分镜→竖屏分镜卡+字幕+旁白→自动导出
+
+## Copyright & License
+
+Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create). Licensed under the MIT License (see
+`LICENSE`); copyright notice and watermark (`MUSE-WM-aa82846e-f005999f`) must be retained.
+Name/icon are not licensed under MIT. See `NOTICE.md`; verify integrity
+with `python pack_entry.py --verify-integrity`.
