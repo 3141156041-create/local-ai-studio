@@ -15,6 +15,14 @@ From source: `start-windows.bat` / `start-mac.command` / `./start-linux.sh`.
 
 ## Features (39 tools)
 
+- **v0.5.0 simple & fast**: whole-card click, ready tools first,
+  All / Ready-only / Recent filters, Ctrl+K search, Ctrl+Enter to run,
+  Esc to go back, loading skeletons, toast hints; lighter editor dragging
+  and painter layer rendering, parallel cached engine detection, and a
+  collapsing sidebar in narrow windows. Clean minimal UI throughout:
+  white background, light-grey sidebar, thin dividers, capsule buttons,
+  no gradients, frosted glass or glow
+
 Create (chat, writing, comic drama, scripts, translation, code),
 Video (text-to-video via ComfyUI, trim, merge, compress, vertical 9:16,
 GIF, subtitles, highlights), Image (pro painter with layers/brushes/AI generation/retouch, text-to-image, background removal,

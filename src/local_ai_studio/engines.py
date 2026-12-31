@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 OLLAMA_API = "http://127.0.0.1:11434"
@@ -41,8 +42,13 @@ def output_dir():
 
 # --------------------------------------------------------------- 引擎检测
 def detect_engines():
+    # 三路本机探活并行：引擎没装时不再串行等满每个超时
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        f_tags = pool.submit(_get_json, OLLAMA_API + "/api/tags")
+        f_comfy = pool.submit(_get_json, COMFY_API + "/system_stats", 1.5)
+        f_sd = pool.submit(_get_json, SD_API + "/sdapi/v1/options", 1.5)
+        tags, comfy, sd = f_tags.result(), f_comfy.result(), f_sd.result()
     ollama_models = []
-    tags = _get_json(OLLAMA_API + "/api/tags")
     if tags:
         ollama_models = [m.get("name", "") for m in tags.get("models", [])]
     return {
@@ -50,8 +56,8 @@ def detect_engines():
         "ollama_running": bool(tags),
         "ollama_models": ollama_models,
         "ffmpeg": bool(shutil.which("ffmpeg")),
-        "comfyui": bool(_get_json(COMFY_API + "/system_stats", timeout=1.5)),
-        "sdwebui": bool(_get_json(SD_API + "/sdapi/v1/options", timeout=1.5)),
+        "comfyui": bool(comfy),
+        "sdwebui": bool(sd),
         "whisper": bool(shutil.which("whisper")
                         or shutil.which("whisper-cli")
                         or shutil.which("faster-whisper")),

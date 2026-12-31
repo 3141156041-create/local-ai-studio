@@ -1,6 +1,7 @@
 # Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
 # SPDX-License-Identifier: MIT · Watermark: MUSE-WM-aa82846e-f005999f
 """简约桌面窗口：本机服务 + 应用模式窗口，关窗自动退出，不闪退。"""
+import gzip
 import json
 import os
 import shutil
@@ -30,6 +31,8 @@ _ICON_SVG = (
     '</g></svg>')
 _hw = None
 _evolve = None
+_engines = None
+_engines_at = 0.0
 _last_ping = time.time()
 _render_jobs = {}
 _MEDIA_TYPES = {".mp4": "video/mp4", ".mov": "video/quicktime",
@@ -79,9 +82,18 @@ def render_html(lang=DEFAULT_LANG):
             .replace("__DEFAULT_LANG__", normalize_lang(lang)))
 
 
+def cached_engines(refresh=False):
+    """引擎检测缓存 20 秒：切页/反馈不再反复探活卡顿。"""
+    global _engines, _engines_at
+    if refresh or _engines is None or time.time() - _engines_at > 20:
+        _engines = engines.detect_engines()
+        _engines_at = time.time()
+    return _engines
+
+
 def status(refresh=False):
     hw = hardware(refresh)
-    eng = engines.detect_engines()
+    eng = cached_engines(refresh)
     tools = []
     for tool in TOOLS:
         st, note = engines.tool_status(tool, hw, eng)
@@ -107,7 +119,7 @@ def run_tool(tool_id, user_input, file_path="", lang=DEFAULT_LANG):
         raise ValueError("未知工具")
     ev = evolve()
     ev.record_history(tool_id, user_input or file_path)
-    eng = engines.detect_engines()
+    eng = cached_engines()
     hw = hardware()
 
     if tool_id == "subtitle" and user_input.strip():
@@ -260,6 +272,10 @@ class Handler(BaseHTTPRequestHandler):
         data = body if isinstance(body, bytes) else body.encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", ctype)
+        if len(data) > 4096 and "gzip" in self.headers.get(
+                "Accept-Encoding", ""):
+            data = gzip.compress(data, compresslevel=6)
+            self.send_header("Content-Encoding", "gzip")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -427,8 +443,13 @@ class Handler(BaseHTTPRequestHandler):
                                        ensure_ascii=False))
 
 
+class _Server(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+
 def make_server(port=0):
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    return _Server(("127.0.0.1", port), Handler)
 
 
 def self_test():

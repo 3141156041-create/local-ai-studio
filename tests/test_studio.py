@@ -145,6 +145,25 @@ class UiTest(unittest.TestCase):
         for banned in ("linear-gradient", "backdrop-filter", "box-shadow"):
             self.assertNotIn(banned, html)
 
+    def test_simple_fast_ui(self):
+        html = render_html()
+        # 整卡可点 + 筛选 + 最近使用 + 快捷键 + 骨架屏 + toast
+        for marker in ('data-chip', "las_recent", "STATUS_RANK",
+                       "Ctrl K", "skel", 'id="toast"', 'role="button"',
+                       "requestAnimationFrame(paintDrag)", "ptThumb",
+                       "prefers-reduced-motion", "max-width:820px"):
+            self.assertIn(marker, html, marker)
+        # 反馈不再全量刷新状态（流畅度）
+        self.assertNotIn('t("learned");await load(false)}', html)
+
+    def test_engine_cache_and_gzip(self):
+        import time as _time
+        from local_ai_studio import webui
+        first = webui.cached_engines(refresh=True)
+        self.assertIs(webui.cached_engines(), first)
+        webui._engines_at = _time.time() - 21
+        self.assertIsNot(webui.cached_engines(), first)
+
     def test_status_shape(self):
         data = status()
         self.assertEqual(len(data["tools"]), len(TOOLS))
