@@ -9,7 +9,10 @@
    "engine": "llm",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "writing",
@@ -20,7 +23,10 @@
    "engine": "llm",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "请根据以下需求写一篇高质量中文稿件，结构清晰、有细节、不套话：\n{input}"
+   "template": "请根据以下需求写一篇高质量中文稿件，结构清晰、有细节、不套话：\n{input}",
+   "members": [],
+   "group": "writing_group",
+   "hidden": true
   },
   {
    "id": "comic_drama",
@@ -31,7 +37,10 @@
    "engine": "comic",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "video_script",
@@ -42,7 +51,10 @@
    "engine": "llm",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "为以下主题写一条短视频脚本：前3秒钩子、分镜表、口播稿、字幕、标题和标签：\n{input}"
+   "template": "为以下主题写一条短视频脚本：前3秒钩子、分镜表、口播稿、字幕、标题和标签：\n{input}",
+   "members": [],
+   "group": "writing_group",
+   "hidden": true
   },
   {
    "id": "title_tags",
@@ -53,7 +65,10 @@
    "engine": "llm",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "为以下内容生成10个标题、5个封面大字、15个话题标签：\n{input}"
+   "template": "为以下内容生成10个标题、5个封面大字、15个话题标签：\n{input}",
+   "members": [],
+   "group": "writing_group",
+   "hidden": true
   },
   {
    "id": "translate",
@@ -64,7 +79,10 @@
    "engine": "llm",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "把以下内容翻译成目标语言（未说明则中英互译），只输出译文：\n{input}"
+   "template": "把以下内容翻译成目标语言（未说明则中英互译），只输出译文：\n{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "summarize",
@@ -75,7 +93,10 @@
    "engine": "llm",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "总结以下内容：核心结论、要点列表、待办事项：\n{input}"
+   "template": "总结以下内容：核心结论、要点列表、待办事项：\n{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "code",
@@ -86,7 +107,10 @@
    "engine": "llm",
    "min_vram": 0,
    "model_task": "code",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "prompt_opt",
@@ -97,7 +121,10 @@
    "engine": "evolve",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "image_prompt",
@@ -108,7 +135,10 @@
    "engine": "llm",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "把以下想法扩写成文生图提示词：中英双版，含主体、场景、光线、风格、镜头：\n{input}"
+   "template": "把以下想法扩写成文生图提示词：中英双版，含主体、场景、光线、风格、镜头：\n{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "text2image",
@@ -119,7 +149,10 @@
    "engine": "comfy",
    "min_vram": 6,
    "model_task": "image",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "pro_painter",
@@ -130,7 +163,10 @@
    "engine": "builtin",
    "min_vram": 0,
    "model_task": "image",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "remove_bg",
@@ -141,7 +177,10 @@
    "engine": "rembg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "upscale",
@@ -152,7 +191,10 @@
    "engine": "upscale",
    "min_vram": 4,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "pro_editor",
@@ -163,7 +205,10 @@
    "engine": "ffmpeg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "text2video",
@@ -174,7 +219,10 @@
    "engine": "comfy_video",
    "min_vram": 8,
    "model_task": "video",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "slideshow",
@@ -185,7 +233,10 @@
    "engine": "ffmpeg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "trim",
@@ -196,7 +247,10 @@
    "engine": "ffmpeg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "merge",
@@ -207,7 +261,10 @@
    "engine": "ffmpeg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "compress",
@@ -218,7 +275,10 @@
    "engine": "ffmpeg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "vertical",
@@ -229,7 +289,10 @@
    "engine": "ffmpeg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "gif",
@@ -240,7 +303,10 @@
    "engine": "ffmpeg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "speed",
@@ -251,7 +317,10 @@
    "engine": "ffmpeg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "subtitle",
@@ -262,7 +331,10 @@
    "engine": "builtin",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "burn_subtitle",
@@ -273,7 +345,10 @@
    "engine": "ffmpeg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "cover",
@@ -284,7 +359,10 @@
    "engine": "ffmpeg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "highlight",
@@ -295,7 +373,10 @@
    "engine": "llm",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "以下是一段视频字幕，请挑出5个最有传播力的高光片段，给出起止时间和标题：\n{input}"
+   "template": "以下是一段视频字幕，请挑出5个最有传播力的高光片段，给出起止时间和标题：\n{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "stt",
@@ -306,7 +387,10 @@
    "engine": "whisper",
    "min_vram": 0,
    "model_task": "stt",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "tts",
@@ -317,7 +401,10 @@
    "engine": "tts",
    "min_vram": 0,
    "model_task": "tts",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "extract_audio",
@@ -328,7 +415,10 @@
    "engine": "ffmpeg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "denoise",
@@ -339,7 +429,10 @@
    "engine": "ffmpeg",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "doc_qa",
@@ -350,7 +443,10 @@
    "engine": "evolve",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "meeting",
@@ -361,7 +457,10 @@
    "engine": "llm",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "把以下会议记录整理成纪要：结论、负责人、截止时间、待办清单：\n{input}"
+   "template": "把以下会议记录整理成纪要：结论、负责人、截止时间、待办清单：\n{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "mindmap",
@@ -372,7 +471,10 @@
    "engine": "llm",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "把以下主题展开成思维导图大纲（Markdown层级）：\n{input}"
+   "template": "把以下主题展开成思维导图大纲（Markdown层级）：\n{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "ocr",
@@ -383,7 +485,10 @@
    "engine": "ocr",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "vision",
@@ -394,7 +499,10 @@
    "engine": "llm_vision",
    "min_vram": 6,
    "model_task": "vision",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "cite_guard",
@@ -405,7 +513,10 @@
    "engine": "builtin",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "ai_label",
@@ -416,7 +527,10 @@
    "engine": "builtin",
    "min_vram": 0,
    "model_task": "",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
   },
   {
    "id": "fit_check",
@@ -427,7 +541,396 @@
    "engine": "builtin",
    "min_vram": 0,
    "model_task": "chat",
-   "template": "{input}"
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
+  },
+  {
+   "id": "invoice_helper",
+   "category": "office",
+   "name_zh": "AI发票助手",
+   "name_en": "Invoice Helper",
+   "desc": "发票识别台账、金额校验、重复报销提醒、CSV导出",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
+  },
+  {
+   "id": "contract_review",
+   "category": "office",
+   "name_zh": "AI合同审查",
+   "name_en": "Contract Review",
+   "desc": "本地查合同坑：自动续约/单方条款/高额违约金/缺失条款",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
+  },
+  {
+   "id": "meeting_assistant",
+   "category": "office",
+   "name_zh": "AI会议助手",
+   "name_en": "Meeting Assistant",
+   "desc": "录音文稿→结论、待办负责人截止、风险与待确认问题",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
+  },
+  {
+   "id": "resume_opt",
+   "category": "office",
+   "name_zh": "AI简历优化",
+   "name_en": "Resume Optimizer",
+   "desc": "简历评分、岗位关键词匹配、弱表述改写示范",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
+  },
+  {
+   "id": "customer_service",
+   "category": "office",
+   "name_zh": "AI客服话术",
+   "name_en": "Customer Service Scripts",
+   "desc": "按场景生成安抚版/规则版话术，查忌讳说法",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
+  },
+  {
+   "id": "topic_ideas",
+   "category": "create",
+   "name_zh": "AI选题助手",
+   "name_en": "Topic Ideas",
+   "desc": "12个角度选题+钩子+一周排期，不联网追热点",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
+  },
+  {
+   "id": "reading_notes",
+   "category": "office",
+   "name_zh": "AI读书笔记",
+   "name_en": "Reading Notes",
+   "desc": "书摘→要点、金句、思考题、Anki记忆卡片",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "learning_group",
+   "hidden": true
+  },
+  {
+   "id": "bookkeeping",
+   "category": "office",
+   "name_zh": "AI记账",
+   "name_en": "Bookkeeping",
+   "desc": "一句话记账、分类汇总、重复提醒、CSV账本",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "",
+   "template": "{input}",
+   "members": [],
+   "group": "",
+   "hidden": false
+  },
+  {
+   "id": "novel_continue",
+   "category": "create",
+   "name_zh": "AI小说续写",
+   "name_en": "Novel Continuation",
+   "desc": "按前文文风续写，有模型出正文、无模型给节拍骨架",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "writing_group",
+   "hidden": true
+  },
+  {
+   "id": "murder_mystery",
+   "category": "create",
+   "name_zh": "AI剧本杀",
+   "name_en": "Murder Mystery",
+   "desc": "生成角色秘密、时间线、线索卡与主持人手册",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "writing_group",
+   "hidden": true
+  },
+  {
+   "id": "debate_practice",
+   "category": "create",
+   "name_zh": "AI辩论陪练",
+   "name_en": "Debate Practice",
+   "desc": "正反论点、攻防话术、陪练提问与论点评分",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "learning_group",
+   "hidden": true
+  },
+  {
+   "id": "mistake_book",
+   "category": "office",
+   "name_zh": "AI错题本",
+   "name_en": "Mistake Book",
+   "desc": "错题分类、错因、间隔复习排期、Anki导出",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "learning_group",
+   "hidden": true
+  },
+  {
+   "id": "vocab_cards",
+   "category": "office",
+   "name_zh": "AI背单词",
+   "name_en": "Vocabulary Cards",
+   "desc": "单词卡片、记忆法、自测填空、复习排期",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "learning_group",
+   "hidden": true
+  },
+  {
+   "id": "patent_search",
+   "category": "office",
+   "name_zh": "AI专利检索助手",
+   "name_en": "Patent Search Assistant",
+   "desc": "助手类：检索式、IPC分类、查新清单、权利要求骨架",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "tech_group",
+   "hidden": true
+  },
+  {
+   "id": "paper_assistant",
+   "category": "office",
+   "name_zh": "AI论文助手",
+   "name_en": "Paper Assistant",
+   "desc": "助手类：论文结构、引用与量化检查、提纲",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "tech_group",
+   "hidden": true
+  },
+  {
+   "id": "experiment_design",
+   "category": "office",
+   "name_zh": "AI实验设计助手",
+   "name_en": "Experiment Design Assistant",
+   "desc": "助手类：析因设计表、样本量估算、实验规范清单",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "tech_group",
+   "hidden": true
+  },
+  {
+   "id": "model3d",
+   "category": "image",
+   "name_zh": "AI 3D建模助手",
+   "name_en": "3D Modeling Assistant",
+   "desc": "助手类：生成OpenSCAD/Blender参数化建模脚本",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "tech_group",
+   "hidden": true
+  },
+  {
+   "id": "robot_code",
+   "category": "office",
+   "name_zh": "AI机器人编程助手",
+   "name_en": "Robot Coding Assistant",
+   "desc": "助手类：Arduino/ROS2/MicroPython代码骨架与安全清单",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "tech_group",
+   "hidden": true
+  },
+  {
+   "id": "chip_design",
+   "category": "office",
+   "name_zh": "AI芯片设计助手",
+   "name_en": "Chip Design Assistant",
+   "desc": "助手类：Verilog骨架与芯片设计流程，不冒充流片",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "tech_group",
+   "hidden": true
+  },
+  {
+   "id": "quantum",
+   "category": "office",
+   "name_zh": "AI量子计算助手",
+   "name_en": "Quantum Computing Assistant",
+   "desc": "助手类：Qiskit模拟器代码骨架，不连接量子硬件",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "tech_group",
+   "hidden": true
+  },
+  {
+   "id": "bci",
+   "category": "office",
+   "name_zh": "AI脑机接口助手",
+   "name_en": "BCI Assistant",
+   "desc": "助手类：EEG信号处理骨架与安全伦理清单，非医疗设备",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "tech_group",
+   "hidden": true
+  },
+  {
+   "id": "autonomous_driving",
+   "category": "office",
+   "name_zh": "AI自动驾驶助手",
+   "name_en": "Autonomous Driving Assistant",
+   "desc": "助手类：系统架构与安全清单，不冒充可上路系统",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "tech_group",
+   "hidden": true
+  },
+  {
+   "id": "new_materials",
+   "category": "office",
+   "name_zh": "AI新材料助手",
+   "name_en": "New Materials Assistant",
+   "desc": "助手类：配比矩阵、研发流程与安全清单",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [],
+   "group": "tech_group",
+   "hidden": true
+  },
+  {
+   "id": "writing_group",
+   "category": "create",
+   "name_zh": "AI写作工坊",
+   "name_en": "AI Writing Studio",
+   "desc": "写作/小说续写/短视频脚本/标题标签/剧本杀，点开选",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [
+    "writing",
+    "novel_continue",
+    "video_script",
+    "title_tags",
+    "murder_mystery"
+   ],
+   "group": "",
+   "hidden": false
+  },
+  {
+   "id": "learning_group",
+   "category": "office",
+   "name_zh": "AI学习助手",
+   "name_en": "AI Learning Assistant",
+   "desc": "错题本/背单词/读书笔记/辩论陪练，点开选",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [
+    "mistake_book",
+    "vocab_cards",
+    "reading_notes",
+    "debate_practice"
+   ],
+   "group": "",
+   "hidden": false
+  },
+  {
+   "id": "tech_group",
+   "category": "office",
+   "name_zh": "AI科技前沿助手",
+   "name_en": "AI Frontier Assistant",
+   "desc": "专利/论文/实验/3D/机器人/芯片/量子/脑机/驾驶/材料，点开选",
+   "engine": "builtin",
+   "min_vram": 0,
+   "model_task": "chat",
+   "template": "{input}",
+   "members": [
+    "patent_search",
+    "paper_assistant",
+    "experiment_design",
+    "model3d",
+    "robot_code",
+    "chip_design",
+    "quantum",
+    "bci",
+    "autonomous_driving",
+    "new_materials"
+   ],
+   "group": "",
+   "hidden": false
   }
  ],
  "models": {

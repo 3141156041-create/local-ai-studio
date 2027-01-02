@@ -13,8 +13,18 @@ Grab the installer from
 and double-click — clean minimal window, no Python needed.
 From source: `start-windows.bat` / `start-mac.command` / `./start-linux.sh`.
 
-## Features (39 tools)
+## Features (62 capabilities · 46 entries)
 
+- **v0.6.0 office/life/research/frontier + phone PWA**: 23 new
+  capabilities (invoices, contracts, meetings, resumes, service
+  scripts, topics, reading notes, bookkeeping, novel continuation,
+  murder mystery, debate, mistakes, vocabulary, plus honestly
+  labelled assistants for patents, papers, experiments, 3D,
+  robotics, chips, quantum, BCI, autonomous driving, materials).
+  Writing/Learning/Tech merge into group entries (62 capabilities,
+  46 visible entries). Phone PWA: run `local-ai-studio serve` on
+  the home computer, open its LAN address on the phone and
+  "Add to Home Screen"; tools run on the home computer.
 - **v0.5.0 simple & fast**: whole-card click, ready tools first,
   All / Ready-only / Recent filters, Ctrl+K search, Ctrl+Enter to run,
   Esc to go back, loading skeletons, toast hints; lighter editor dragging

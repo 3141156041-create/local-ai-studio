@@ -1,7 +1,10 @@
 # Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
 # SPDX-License-Identifier: MIT · Watermark: MUSE-WM-aa82846e-f005999f
 """命令行：detect / tools / recommend / ask / check / label / fit / srt /
-remember / serve。"""
+remember / serve，以及办公/学习/科技助手子命令（invoice/contract/
+meeting/resume/service/topic/reading/ledger/novel/mystery/debate/
+mistakes/vocab/patent/paper/experiment/model3d/robot/chip/quantum/
+bci/driving/materials）。"""
 import argparse
 import json
 from pathlib import Path
@@ -39,6 +42,14 @@ def main(argv=None):
     p.add_argument("text", nargs="+")
     p = sub.add_parser("srt")
     p.add_argument("text", nargs="+")
+    for _cmd in ("invoice", "contract", "meeting", "resume", "service",
+                 "topic", "reading", "ledger", "novel", "mystery",
+                 "debate", "mistakes", "vocab", "patent", "paper",
+                 "experiment", "model3d", "robot", "chip", "quantum",
+                 "bci", "driving", "materials"):
+        p = sub.add_parser(_cmd)
+        p.add_argument("text", nargs="*", default=[])
+        p.add_argument("--file", default="")
     p = sub.add_parser("remember")
     p.add_argument("text", nargs="+")
     p = sub.add_parser("knowledge")
@@ -56,6 +67,9 @@ def main(argv=None):
     p.add_argument("--style", default="none")
     p = sub.add_parser("serve")
     p.add_argument("--port", type=int, default=8766)
+    p.add_argument("--host", default="0.0.0.0",
+                   help="局域网监听（手机连家里电脑）；"
+                        "只在本机用填 127.0.0.1")
     args = parser.parse_args(argv)
     lang = normalize_lang(args.lang)
     t = ui(lang)
@@ -81,6 +95,8 @@ def main(argv=None):
         hw = detect()
         eng = engines.detect_engines()
         for tool in TOOLS:
+            if tool.get("hidden"):
+                continue
             st, note = engines.tool_status(tool, hw, eng)
             name = tool["name_zh"] if lang == "zh-CN" else tool["name_en"]
             print(f"[{t.get(st, st)}] {name} — {tool['desc']}"
@@ -112,6 +128,28 @@ def main(argv=None):
         else:
             print(trust.format_fit(
                 trust.fit_check(" ".join(args.text), detect()), lang))
+        return 0
+
+    _CLI_TOOLS = {
+        "invoice": "invoice_helper", "contract": "contract_review",
+        "meeting": "meeting_assistant", "resume": "resume_opt",
+        "service": "customer_service", "topic": "topic_ideas",
+        "reading": "reading_notes", "ledger": "bookkeeping",
+        "novel": "novel_continue", "mystery": "murder_mystery",
+        "debate": "debate_practice", "mistakes": "mistake_book",
+        "vocab": "vocab_cards", "patent": "patent_search",
+        "paper": "paper_assistant", "experiment": "experiment_design",
+        "model3d": "model3d", "robot": "robot_code",
+        "chip": "chip_design", "quantum": "quantum", "bci": "bci",
+        "driving": "autonomous_driving", "materials": "new_materials",
+    }
+    if args.cmd in _CLI_TOOLS:
+        from .webui import run_tool
+        joiner = "\n" if args.cmd in ("ledger", "vocab", "mistakes",
+                                       "invoice") else " "
+        result = run_tool(_CLI_TOOLS[args.cmd], joiner.join(args.text),
+                          args.file, lang=lang)
+        print(result["result"])
         return 0
 
     if args.cmd == "srt":
@@ -170,9 +208,14 @@ def main(argv=None):
         print(f"完成（{engine}）:", out)
         return 0
     if args.cmd == "serve":
+        from . import pwa
         from .webui import make_server
-        server = make_server(args.port)
-        print(f"http://127.0.0.1:{args.port}/")
+        server = make_server(args.port, args.host)
+        print(f"本机打开：http://127.0.0.1:{args.port}/")
+        if args.host == "0.0.0.0":
+            print(f"手机同 WiFi 打开：http://{pwa.lan_ip()}:"
+                  f"{args.port}/ 然后浏览器菜单「添加到主屏幕」")
+            print("注意：局域网服务无登录验证，只在可信家庭网络开启")
         try:
             server.serve_forever()
         except KeyboardInterrupt:

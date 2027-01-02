@@ -6,11 +6,19 @@ from .i18n import UI
 
 HTML = r"""<!DOCTYPE html>
 <html lang="__DEFAULT_LANG__"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Local AI Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1c1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AI工具箱">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>本地AI工具箱</title>
 <link rel="icon" href="data:image/svg+xml,__ICON_URI__">
 <style>
-':root{--bg:#fff;--side:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#e5e5e7;
+:root{--bg:#fff;--side:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#e5e5e7;
 --accent:#0071e3;--pill:#e8e8ed;--ok:#248a3d;--warn:#b25e09;--bad:#d70015;--radius:14px}
 @media(prefers-color-scheme:dark){:root{--bg:#1c1c1e;--side:#242426;--card:#2c2c2e;--text:#f5f5f7;
 --muted:#aeaeb2;--line:#3a3a3c;--pill:#3a3a3c}}
@@ -164,19 +172,159 @@ border-radius:10px;padding:6px;margin-bottom:6px;cursor:pointer;font-size:12px}
 .pt .ed-toolbar input[type=text]{width:180px}.pt .ed-toolbar select{width:auto}
 #pt-hex{min-width:76px}
 @media(max-width:900px){.ed-grid,.pt-grid{grid-template-columns:1fr}}
+/* 工具卡片图标（分类色块+首字），桌面手机共用 */
+.cico{width:40px;height:40px;border-radius:11px;flex:none;display:flex;align-items:center;
+justify-content:center;color:#fff;font-size:16px;font-weight:700;background:var(--c,#0071e3)}
+.card-top{display:flex;align-items:center;gap:11px}
+/* ===== 手机 App 版：启动屏/顶栏/底部导航/聊天式首页（仅窄屏） ===== */
+#splash,#tabbar,#view-mhome,#view-mcreate,#mcats{display:none}
+@media(max-width:820px){
+ body{background:var(--side)}
+ aside{flex-direction:row;align-items:center;gap:8px;padding:10px 14px;
+  padding-top:calc(10px + env(safe-area-inset-top));background:var(--bg);
+  position:sticky;top:0;z-index:40}
+ aside nav{display:none}
+ .logo{padding:0}.logo img{width:34px;height:34px;border-radius:9px}
+ .logo b{font-size:15px}.logo small{font-size:10.5px}
+ .sidefoot{margin:0 0 0 auto;padding:0;display:flex;align-items:center}
+ #hwline,#levelline,#install-app{display:none!important}
+ .sidefoot select{width:auto;margin:0;padding:5px 6px;font-size:12.5px;border-radius:999px}
+ main{padding:16px 14px calc(92px + env(safe-area-inset-bottom))}
+ main.wide{padding:10px 8px calc(92px + env(safe-area-inset-bottom))}
+ h1{font-size:23px}
+ #splash{display:flex;position:fixed;inset:0;z-index:200;background:var(--bg);
+  flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  transition:opacity .45s ease}
+ #splash.gone{opacity:0;pointer-events:none}
+ #splash img{width:92px;height:92px;border-radius:22px;animation:sp-pop .55s ease}
+ #splash b{font-size:21px;letter-spacing:.02em}
+ #splash small{color:var(--muted);font-size:13px;margin-top:-8px}
+ .sp-dots{display:flex;gap:6px;margin-top:16px}
+ .sp-dots i{width:7px;height:7px;border-radius:50%;background:var(--accent);
+  animation:sp-b 1s ease-in-out infinite}
+ .sp-dots i:nth-child(2){animation-delay:.15s}.sp-dots i:nth-child(3){animation-delay:.3s}
+ @keyframes sp-b{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+ @keyframes sp-pop{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}
+ #tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:var(--bg);border-top:1px solid var(--line);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ #tabbar button{flex:1;background:none;border:0;color:var(--muted);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 3px;
+  font-size:10.5px;border-radius:12px;-webkit-tap-highlight-color:transparent}
+ #tabbar button svg{width:23px;height:23px;stroke:currentColor;fill:none;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ #tabbar button.on{color:var(--accent);font-weight:600}
+ #tabbar button:active{background:var(--side)}
+ #view-mhome:not(.hidden),#view-mcreate:not(.hidden){display:block}
+ .m-hello{font-size:13px;color:var(--muted);margin:2px 2px 4px}
+ .m-title{font-size:25px;font-weight:700;letter-spacing:-.01em;margin:0 2px 14px;line-height:1.3}
+ .m-status{display:flex;align-items:center;gap:9px;background:var(--bg);
+  border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:12.5px;
+  color:var(--muted);margin-bottom:12px;line-height:1.5}
+ .m-status .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+ .m-status b{color:var(--text);font-size:13px}
+ .m-composer{background:var(--bg);border:1px solid var(--line);border-radius:20px;
+  padding:12px 12px 10px;margin-bottom:10px}
+ .m-composer textarea{border:0;margin:0;padding:2px 4px;min-height:52px;font-size:15.5px;
+  resize:none;background:transparent}
+ .m-composer textarea:focus{outline:none}
+ .m-comp-row{display:flex;align-items:center;gap:8px}
+ .m-comp-hint{color:var(--muted);font-size:11.5px;flex:1}
+ .m-send{width:38px;height:38px;border-radius:50%;border:0;background:var(--accent);
+  color:#fff;font-size:17px;cursor:pointer;flex:none;display:flex;align-items:center;
+  justify-content:center;transition:transform .12s ease,opacity .12s ease}
+ .m-send:active{transform:scale(.92)}
+ .m-quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+ .m-quick::-webkit-scrollbar{display:none}
+ .m-quick button{flex:none;border:1px solid var(--line);background:var(--bg);
+  color:var(--text);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+ .m-sec{font-size:15px;font-weight:700;margin:16px 2px 10px;display:flex;
+  justify-content:space-between;align-items:baseline}
+ .m-sec span{font-size:12px;color:var(--muted);font-weight:400}
+ .m-recent{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+ .m-recent::-webkit-scrollbar{display:none}
+ .m-recent .card{min-width:148px;max-width:148px}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .card{padding:14px;border-radius:16px;gap:8px;background:var(--bg)}
+ .card h3{font-size:14.5px;line-height:1.35}
+ .card p{font-size:12px;-webkit-line-clamp:2}
+ .card .btn{display:none}
+ .cico{width:38px;height:38px;border-radius:11px}
+ #mcats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+ #mcats::-webkit-scrollbar{display:none}
+ #mcats button{flex:none;border:1px solid var(--line);background:var(--bg);
+  color:var(--muted);border-radius:999px;padding:6px 15px;font-size:13px;cursor:pointer}
+ #mcats button.on{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:600}
+ #view-home .chips{display:none}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+ .chips::-webkit-scrollbar{display:none}
+ .chip{flex:none}
+ .search{background:var(--bg);border-color:var(--line);border-radius:999px;padding:11px 16px}
+ .search-kbd{display:none}
+ #view-tool textarea{min-height:150px;font-size:15px;border-radius:16px;background:var(--bg)}
+ #view-tool input[type=text]{border-radius:14px;background:var(--bg)}
+ .tool-actions{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));
+  background:var(--side);padding:8px 0;margin-bottom:6px;z-index:5}
+ .tool-actions .btn{padding:10px 18px;font-size:14px}
+ .tool-actions .btn.primary{flex:1;padding:12px}
+ .tool-actions .hint{display:none}
+ pre{border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+ .stat{display:block;margin:0 0 10px;background:var(--bg);border-radius:16px;padding:14px 16px}
+ #evo-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ #evo-stats .stat{margin:0}
+ #pc-body{background:var(--bg);border:1px solid var(--line);border-radius:16px;
+  padding:16px;line-height:2}
+ #phone-connect{background:var(--bg);border:1px solid var(--line);border-radius:16px;
+  padding:16px}
+ .m-big{display:flex;gap:13px;align-items:center;background:var(--bg);
+  border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;
+  cursor:pointer;text-align:left;width:100%;color:var(--text)}
+ .m-big .cico{width:48px;height:48px;border-radius:14px;font-size:19px}
+ .m-big b{font-size:16px;display:block;margin-bottom:2px}
+ .m-big small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
+ .m-big .chev{margin-left:auto;color:var(--muted);font-size:18px;flex:none}
+ #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
 </style></head><body>
+<div id="splash"><img src="data:image/svg+xml,__ICON_URI__" alt="">
+ <b id="splash-name">本地AI工具箱</b><small id="splash-sub"></small>
+ <div class="sp-dots"><i></i><i></i><i></i></div></div>
 <aside>
  <div class="logo"><img src="data:image/svg+xml,__ICON_URI__" alt="">
   <div><b id="appname"></b><small id="alllocal"></small></div></div>
  <nav id="nav"></nav>
  <div class="sidefoot"><div id="hwline"></div><div id="levelline"></div>
+ <button class="btn hidden" id="install-app" style="width:100%;margin:6px 0">📱 添加到主屏幕</button>
  <select id="lang"></select></div>
 </aside>
 <main>
+ <section id="view-mhome" class="hidden">
+  <p class="m-hello" id="m-hello"></p>
+  <h1 class="m-title" id="m-title"></h1>
+  <div class="m-status"><span class="dot"></span><div id="m-status-text"></div></div>
+  <div class="m-composer">
+   <textarea id="m-ask" rows="2"></textarea>
+   <div class="m-comp-row"><span class="m-comp-hint" id="m-comp-hint"></span>
+   <button class="m-send" id="m-send" aria-label="Send">↑</button></div>
+  </div>
+  <div class="m-quick" id="m-quick"></div>
+  <div id="m-recent-wrap" class="hidden">
+   <div class="m-sec"><span id="m-recent-title" style="font-size:15px;color:var(--text);font-weight:700"></span></div>
+   <div class="m-recent" id="m-recent"></div>
+  </div>
+  <div class="m-sec"><span id="m-fav-title" style="font-size:15px;color:var(--text);font-weight:700"></span>
+   <span id="m-fav-count"></span></div>
+  <div class="grid" id="m-fav"></div>
+ </section>
+ <section id="view-mcreate" class="hidden">
+  <h1 id="m-create-title"></h1><p class="sub" id="m-create-sub"></p>
+  <div id="m-create-list"></div>
+ </section>
  <section id="view-home">
   <h1 id="title"></h1><p class="sub" id="subtitle"></p>
   <div class="search-wrap"><input class="search" id="search" autocomplete="off">
   <span class="search-kbd">Ctrl K</span></div>
+  <div id="mcats"></div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
  </section>
@@ -184,6 +332,7 @@ border-radius:10px;padding:6px;margin-bottom:6px;cursor:pointer;font-size:12px}
   <button class="btn" id="back"></button>
   <h1 id="tool-name" style="margin-top:14px"></h1>
   <p class="sub" id="tool-desc"></p><p class="note" id="tool-note"></p>
+  <div class="chips" id="subchips"></div>
   <div class="row"><span class="note" id="model-line"></span>
   <button class="btn hidden" id="pull"></button></div>
   <input type="text" id="file" class="hidden">
@@ -212,6 +361,7 @@ border-radius:10px;padding:6px;margin-bottom:6px;cursor:pointer;font-size:12px}
  </section>
  <section id="view-pc" class="hidden">
   <h1 id="pc-title"></h1><div id="pc-body" class="note"></div>
+  <div id="phone-connect" class="note" style="margin:16px 0;line-height:1.9"></div>
   <button class="btn" id="redetect"></button>
  </section>
  <section id="view-editor" class="hidden">
@@ -373,9 +523,10 @@ border-radius:10px;padding:6px;margin-bottom:6px;cursor:pointer;font-size:12px}
   </div>
  </section>
 </main>
+<nav id="tabbar"></nav>
 <div id="toast" role="status"></div>
 <script>
-const UI=__UI_JSON__;let lang="__DEFAULT_LANG__",state=null,cat="discover",tool=null,filter="all";
+const UI=__UI_JSON__;let lang="__DEFAULT_LANG__",state=null,cat="discover",tool=null,subTool=null,filter="all";
 const $=id=>document.getElementById(id),t=k=>(UI[lang]||UI["zh-CN"])[k]||k;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const NAV=["discover","editor","painter",null,"create","video","image","audio","office",null,"evolve","my_pc"];
@@ -388,14 +539,16 @@ function remember(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);
 let toastTimer=null;
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1800)}
-async function api(path,body){const r=await fetch(path,{method:body?"POST":"GET",
+const API_BASE=(localStorage.getItem("las_server")||"").replace(/\/$/,"");
+async function api(path,body){const r=await fetch(API_BASE+path,{method:body?"POST":"GET",
 headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
 const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);return d}
-function show(view){["home","tool","evolve","pc","editor","painter"].forEach(v=>
+function show(view){["home","tool","evolve","pc","editor","painter","mhome","mcreate"].forEach(v=>
 $("view-"+v).classList.toggle("hidden",v!==view));
 document.querySelector("main").classList.toggle("wide",view==="editor"||view==="painter");
 window.scrollTo({top:0})}
 function renderChrome(){
+ document.title=t("app_name");
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  $("appname").textContent=t("app_name");$("alllocal").textContent=t("all_local");
@@ -409,7 +562,11 @@ function renderChrome(){
  $("run-hint").textContent=t("shortcut_run");
  $("input").placeholder=t("input_ph");$("file").placeholder=t("file_path");
  $("pull").textContent=t("download_model");$("redetect").textContent=t("redetect");
- renderSideFoot();renderChips();
+ if($("splash-name")){$("splash-name").textContent=t("app_name");
+  $("splash-sub").textContent=t("all_local")}
+ renderSideFoot();renderChips();renderTabbar();
+ if(!$("view-mhome").classList.contains("hidden"))renderMHome();
+ if(!$("view-mcreate").classList.contains("hidden"))renderMCreate();
 }
 function renderSideFoot(){if(!state)return;const h=state.hardware,e=state.evolve;
  $("hwline").textContent=`${h.gpu} · ${h.vram_gb||0}GB · RAM ${h.ram_gb}GB`;
@@ -434,24 +591,30 @@ $("chips").addEventListener("click",e=>{
  const b=e.target.closest("[data-chip]");if(!b)return;
  filter=b.dataset.chip;renderChips();renderGrid()});
 const STATUS_RANK={ready:0,slow_ok:1,need_model:2,need_engine:3,too_heavy:4};
+const CAT_COLOR={create:"#0071e3",video:"#7d4aff",image:"#e93d82",audio:"#0a84a3",
+office:"#248a3d",tech:"#b25e09",learn:"#5e5ce6"};
+function cardHtml(x){const name=toolName(x);
+ const glyph=(name.replace(/^AI\s*/i,"").trim()[0]||"A").toUpperCase();
+ return `<article class="card" tabindex="0" role="button" data-tool="${x.id}"
+  aria-label="${esc(name)}"><div class="card-top">
+  <span class="cico" style="--c:${CAT_COLOR[x.category]||"#0071e3"}">${esc(glyph)}</span>
+  <h3>${esc(name)}</h3></div>
+  <p>${esc(x.desc)}</p><div class="row"><span class="pill ${x.status}">${esc(t(x.status))}</span>
+  <span class="btn">${esc(t("open_tool"))}</span></div></article>`}
 function renderGrid(){
  $("title").textContent=t(cat==="discover"?"discover":cat);
  $("subtitle").textContent=t("recommended")+" · "+t("all_local");
  if(!state){$("grid").innerHTML=Array.from({length:6},()=>
   '<div class="skel"><i></i><i></i><i></i></div>').join("");return}
  const q=$("search").value.trim().toLowerCase();
- const tools=state.tools.filter(x=>(cat==="discover"||x.category===cat)
+ const tools=state.tools.filter(x=>(q||!x.hidden)&&(cat==="discover"||x.category===cat||q)
   &&(filter!=="ready"||x.status==="ready")
   &&(filter!=="recent"||recent.includes(x.id))
   &&(!q||(x.name_zh+x.name_en+x.desc).toLowerCase().includes(q)))
   .sort((a,b)=>(STATUS_RANK[a.status]??9)-(STATUS_RANK[b.status]??9)
    ||(recent.indexOf(a.id)<0?99:recent.indexOf(a.id))
     -(recent.indexOf(b.id)<0?99:recent.indexOf(b.id)));
- $("grid").innerHTML=tools.length?tools.map(x=>
-  `<article class="card" tabindex="0" role="button" data-tool="${x.id}"
-    aria-label="${esc(toolName(x))}"><h3>${esc(toolName(x))}</h3>
-  <p>${esc(x.desc)}</p><div class="row"><span class="pill ${x.status}">${esc(t(x.status))}</span>
-  <span class="btn">${esc(t("open_tool"))}</span></div></article>`).join("")
+ $("grid").innerHTML=tools.length?tools.map(x=>cardHtml(x)).join("")
   :`<div class="empty">${esc(t("no_results"))}</div>`;
 }
 $("grid").addEventListener("click",e=>{
@@ -459,23 +622,31 @@ $("grid").addEventListener("click",e=>{
 $("grid").addEventListener("keydown",e=>{
  const c=e.target.closest("[data-tool]");
  if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openTool(c.dataset.tool)}});
+const FILE_TOOLS=["cite_guard","ai_label","invoice_helper","contract_review","meeting_assistant","resume_opt","reading_notes","bookkeeping","novel_continue","mistake_book","vocab_cards","paper_assistant"];
+function selectSub(id){subTool=state.tools.find(x=>x.id===id)||tool;
+ document.querySelectorAll("[data-sub]").forEach(b=>b.classList.toggle("on",b.dataset.sub===subTool.id));
+ $("tool-name").textContent=tool.members&&tool.members.length?toolName(tool)+" · "+toolName(subTool):toolName(subTool);
+ $("input").placeholder=t(subTool.id+"_hint")!==subTool.id+"_hint"?t(subTool.id+"_hint"):t("input_ph");
+ $("tool-desc").textContent=subTool.desc;
+ $("tool-note").textContent=subTool.note||"";
+ const rec=subTool.recommended_model;
+ $("model-line").textContent=rec?`${t("model")}: ${rec.tag} · ${rec.note}`:"";
+ $("pull").classList.toggle("hidden",!(subTool.status==="need_model"&&rec));
+ $("file").classList.toggle("hidden",!["ffmpeg","whisper","tts","ocr","rembg","upscale","comfy","comfy_video"].includes(subTool.engine)&&!FILE_TOOLS.includes(subTool.id));}
+$("subchips").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(b)selectSub(b.dataset.sub)});
 function openTool(id){remember(id);renderChips();
  if(id==="pro_editor")return go("editor");
  if(id==="pro_painter")return go("painter");
  tool=state.tools.find(x=>x.id===id);show("tool");
- $("tool-name").textContent=toolName(tool);
- $("input").placeholder=t(tool.id+"_hint")!==tool.id+"_hint"?t(tool.id+"_hint"):t("input_ph");
- $("tool-desc").textContent=tool.desc;
- $("tool-note").textContent=tool.note||"";
- const rec=tool.recommended_model;
- $("model-line").textContent=rec?`${t("model")}: ${rec.tag} · ${rec.note}`:"";
- $("pull").classList.toggle("hidden",!(tool.status==="need_model"&&rec));
- $("file").classList.toggle("hidden",!["ffmpeg","whisper","tts","ocr","rembg","upscale","comfy","comfy_video"].includes(tool.engine)&&!["cite_guard","ai_label"].includes(tool.id));
+ const members=(tool.members||[]).map(mid=>state.tools.find(x=>x.id===mid)).filter(Boolean);
+ $("subchips").innerHTML=members.map(m=>`<button class="chip" data-sub="${m.id}">${esc(toolName(m))}</button>`).join("");
+ selectSub(members.length?members[0].id:tool.id);
  $("result").textContent="";$("result-wrap").classList.add("hidden");
  ["copy","good","bad"].forEach(i=>$(i).classList.add("hidden"));
  setTimeout(()=>$("input").focus(),30);
 }
-$("back").onclick=()=>go(cat==="discover"?"discover":tool.category);
+$("back").onclick=()=>{if(isMobile()){cat=tool&&tool.category?tool.category:"discover";
+ mGo("tools")}else go(cat==="discover"?"discover":tool.category)};
 let searchTimer=null;
 $("search").addEventListener("input",()=>{
  clearTimeout(searchTimer);searchTimer=setTimeout(renderGrid,110)});
@@ -496,7 +667,7 @@ function showResult(text){$("result").textContent=text;
 function setBusy(busy){["run","opt","pull"].forEach(i=>$(i).disabled=busy);
  $("run").textContent=busy?t("working"):t("run")}
 $("opt").onclick=async()=>{try{
- const d=await api("/api/optimize",{prompt:$("input").value,tool:tool.id});
+ const d=await api("/api/optimize",{prompt:$("input").value,tool:subTool.id});
  $("input").value=d.prompt;$("input").focus()}catch(e){toast(e.message)}};
 $("pull").onclick=async()=>{setBusy(true);showResult(t("working"));
  try{const d=await api("/api/pull",{tag:tool.recommended_model.tag});
@@ -504,7 +675,7 @@ $("pull").onclick=async()=>{setBusy(true);showResult(t("working"));
  finally{setBusy(false)}};
 $("run").onclick=async()=>{if($("run").disabled)return;
  setBusy(true);showResult(t("working"));
- try{const d=await api("/api/run",{tool:tool.id,input:$("input").value,
+ try{const d=await api("/api/run",{tool:subTool.id,input:$("input").value,
  file:$("file").value,lang});
  showResult(d.result+(d.model?`\n\n— ${d.model}`:""));
  ["copy","good","bad"].forEach(i=>$(i).classList.remove("hidden"));
@@ -514,7 +685,7 @@ $("copy").onclick=async()=>{try{
  await navigator.clipboard.writeText($("result").textContent);
  toast(t("copied"))}catch(e){toast(e.message)}};
 async function feedback(rating){try{
- const d=await api("/api/feedback",{tool:tool.id,
+ const d=await api("/api/feedback",{tool:subTool.id,
   prompt:$("input").value,result:$("result").textContent,rating});
  if(d.evolve&&state){state.evolve=d.evolve;renderSideFoot()}
  toast(t("learned"))}catch(e){toast(e.message)}}
@@ -547,9 +718,104 @@ function renderPc(){const h=state.hardware,en=state.engines;
  `Ollama: ${en.ollama_running?"运行中":"未运行"} · 模型: ${en.ollama_models.join(", ")||"无"}`,
  `ffmpeg: ${en.ffmpeg?"✓":"✗"} · ComfyUI: ${en.comfyui?"✓":"✗"} · Whisper: ${en.whisper?"✓":"✗"}`]
  .map(esc).join("<br>");
+ const ip=(state.server||{}).lan_ip||location.hostname;
+ const port=location.port||"8766";
+ $("phone-connect").innerHTML="<b>📱 手机 App 版（PWA）</b><br>"+
+ "1. 家里电脑运行工具箱并保持开机<br>"+
+ "2. 手机连同一 WiFi，浏览器打开 <b>http://"+esc(ip)+":"+esc(port)+"/</b><br>"+
+ "3. 浏览器菜单「添加到主屏幕」，桌面出现「AI工具箱」图标<br>"+
+ "工具在家里电脑运行，手机只是遥控屏；不在家时可用私有网络连回家。";
 }
 $("redetect").onclick=async()=>{$("redetect").disabled=true;
  try{await load(true);renderPc()}finally{$("redetect").disabled=false}};
+// ---------------- 手机 App 版：底部导航 + 聊天式首页 ----------------
+const isMobile=()=>matchMedia("(max-width:820px)").matches;
+let mtab="home";
+const TAB_ICONS={
+ home:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/>',
+ tools:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ create:'<circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/>',
+ memory:'<path d="M12 4a5 5 0 0 1 5 5c0 2-1 3.2-1 5H8c0-1.8-1-3-1-5a5 5 0 0 1 5-5Z"/><path d="M9.5 18h5M10.5 21h3"/>',
+ me:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/>'};
+function renderTabbar(){
+ const tabs=[["home",t("tab_home")],["tools",t("tab_tools")],["create",t("create")],
+  ["memory",t("memory")],["me",t("tab_me")]];
+ $("tabbar").innerHTML=tabs.map(([k,n])=>
+  `<button data-tab="${k}" class="${mtab===k?"on":""}">
+   <svg viewBox="0 0 24 24">${TAB_ICONS[k]}</svg>${esc(n)}</button>`).join("");
+ const cats=[["discover",t("all_tools")],["create",t("create")],["video",t("video")],
+  ["image",t("image")],["audio",t("audio")],["office",t("office")]];
+ $("mcats").innerHTML=cats.map(([k,n])=>
+  `<button data-mcat="${k}" class="${cat===k?"on":""}">${esc(n)}</button>`).join("");
+}
+function mGo(tab){mtab=tab;renderTabbar();
+ if(tab==="home"){show("mhome");renderMHome()}
+ else if(tab==="tools"){if(cat==="editor"||cat==="painter"||cat==="evolve"||cat==="my_pc")cat="discover";
+  renderTabbar();show("home");renderGrid()}
+ else if(tab==="create"){show("mcreate");renderMCreate()}
+ else if(tab==="memory"){cat="evolve";show("evolve");renderEvolve()}
+ else if(tab==="me"){cat="my_pc";show("pc");renderPc()}}
+$("tabbar").addEventListener("click",e=>{
+ const b=e.target.closest("[data-tab]");if(b)mGo(b.dataset.tab)});
+$("mcats").addEventListener("click",e=>{
+ const b=e.target.closest("[data-mcat]");if(!b)return;
+ cat=b.dataset.mcat;renderTabbar();renderGrid()});
+const M_FAV=["chat","writing_group","comic_drama","contract_review",
+ "invoice_helper","meeting_assistant","bookkeeping","tech_group"];
+const M_QUICK=[["写一篇文案","writing_group"],["做一集漫剧","comic_drama"],
+ ["审一下合同","contract_review"],["记一笔账","bookkeeping"],["背单词","learning_group"]];
+function renderMHome(){
+ const h=new Date().getHours();
+ $("m-hello").textContent=(h<6?"夜深了":h<12?"早上好":h<14?"中午好":h<18?"下午好":"晚上好")
+  +" · "+t("app_name");
+ $("m-title").textContent=t("m_ask");
+ $("m-ask").placeholder=t("m_ask_ph");
+ $("m-comp-hint").textContent=t("all_local");
+ $("m-send").setAttribute("aria-label",t("m_send"));
+ if(state){const hw=state.hardware,en=state.engines,e=state.evolve;
+  $("m-status-text").innerHTML=`<b>${esc(t("m_connected"))}</b><br>`+
+   esc(`${hw.gpu} · RAM ${hw.ram_gb}GB · `+
+   (en.ollama_running?("Ollama "+(en.ollama_models[0]||"")):"Ollama 未运行")+
+   ` · Lv.${e.level} ${e.name}`)}
+ $("m-quick").innerHTML=M_QUICK.map(([n,id])=>
+  `<button data-mquick="${id}">${esc(n)}</button>`).join("");
+ const rec=recent.map(id=>state&&state.tools.find(x=>x.id===id)).filter(Boolean).slice(0,6);
+ $("m-recent-wrap").classList.toggle("hidden",!rec.length);
+ $("m-recent-title").textContent=t("recent");
+ $("m-recent").innerHTML=rec.map(x=>cardHtml(x)).join("");
+ $("m-fav-title").textContent=t("m_fav");
+ const fav=M_FAV.map(id=>state&&state.tools.find(x=>x.id===id)).filter(Boolean);
+ $("m-fav-count").textContent=state?state.tools.filter(x=>!x.hidden).length+"":"";
+ $("m-fav").innerHTML=fav.map(x=>cardHtml(x)).join("");
+}
+$("m-quick").addEventListener("click",e=>{
+ const b=e.target.closest("[data-mquick]");if(b)openTool(b.dataset.mquick)});
+["m-fav","m-recent"].forEach(id=>$(id).addEventListener("click",e=>{
+ const c=e.target.closest("[data-tool]");if(c)openTool(c.dataset.tool)}));
+function mSend(){const text=$("m-ask").value.trim();if(!text)return;
+ $("m-ask").value="";openTool("chat");$("input").value=text;$("run").click()}
+$("m-send").onclick=mSend;
+$("m-ask").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();mSend()}});
+const M_CREATE=[["pro_editor","video"],["pro_painter","image"],
+ ["comic_drama","create"],["writing_group","create"],
+ ["text2image","image"],["text2video","video"]];
+function renderMCreate(){
+ $("m-create-title").textContent=t("create");
+ $("m-create-sub").textContent=t("recommended")+" · "+t("all_local");
+ $("m-create-list").innerHTML=M_CREATE.map(([id])=>{
+  const x=state&&state.tools.find(y=>y.id===id);if(!x)return "";
+  const name=toolName(x);
+  const glyph=(name.replace(/^AI\s*/i,"").trim()[0]||"A").toUpperCase();
+  return `<button class="m-big" data-mcreate="${id}">
+   <span class="cico" style="--c:${CAT_COLOR[x.category]||"#0071e3"}">${esc(glyph)}</span>
+   <span><b>${esc(name)}</b><small>${esc(x.desc)}</small></span>
+   <span class="chev">›</span></button>`}).join("");
+}
+$("m-create-list").addEventListener("click",e=>{
+ const b=e.target.closest("[data-mcreate]");if(b)openTool(b.dataset.mcreate)});
+function hideSplash(){const s=$("splash");if(!s||s.classList.contains("gone"))return;
+ s.classList.add("gone");setTimeout(()=>s.remove(),550)}
 async function load(refresh){
  try{state=await api("/api/status"+(refresh?"?refresh=1":""))}
  catch(e){$("grid").innerHTML=`<div class="empty">${esc(e.message)}<br><br>
@@ -1316,7 +1582,22 @@ document.addEventListener("keydown",e=>{
   e.preventDefault();$("pt-save").click()}
 });
 
-setInterval(()=>fetch("/api/ping").catch(()=>{}),4000);
-load().then(()=>{const q=new URLSearchParams(location.search);if(location.hash==="#painter"||q.has("paint")){go("painter");if(q.has("paint"))loadPaintDemo()}else if(location.hash==="#editor"||q.has("demo")){go("editor");if(q.has("demo"))loadDemo()}});
+setInterval(()=>fetch(API_BASE+"/api/ping").catch(()=>{}),4000);
+if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(()=>{})}
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();
+ installPrompt=e;$("install-app").classList.remove("hidden")});
+$("install-app").onclick=async()=>{if(installPrompt){installPrompt.prompt();
+ await installPrompt.userChoice;installPrompt=null;
+ $("install-app").classList.add("hidden")}
+ else toast("浏览器菜单里选「添加到主屏幕」")};
+renderTabbar();
+const _q0=new URLSearchParams(location.search);
+if(isMobile()&&!_q0.get("cat")&&!_q0.get("tool")&&!location.hash)mGo("home");
+load().then(()=>{const q=new URLSearchParams(location.search);if(q.get("cat"))go(q.get("cat"));if(q.get("q")){$("search").value=q.get("q");renderGrid()}if(q.get("tool"))openTool(q.get("tool"));if(location.hash==="#painter"||q.has("paint")){go("painter");if(q.has("paint"))loadPaintDemo()}else if(location.hash==="#editor"||q.has("demo")){go("editor");if(q.has("demo"))loadDemo()}
+ if(isMobile()&&q.get("tab"))mGo(q.get("tab"));
+ else if(isMobile()&&mtab==="home"&&!q.get("cat")&&!q.get("tool")&&!location.hash)mGo("home");
+ if(!q.has("splash"))setTimeout(hideSplash,650)});
+setTimeout(()=>{if(!new URLSearchParams(location.search).has("splash"))hideSplash()},3200);
 </script></body></html>
 """

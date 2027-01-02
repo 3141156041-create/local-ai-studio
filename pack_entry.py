@@ -58,6 +58,11 @@ def main():
             return 0 if _ok else 1
         return 0
     if args == ["--self-test"]:
+        # windowed exe 无控制台时 stdout/stderr 可能是 None，print 会崩
+        for _name in ("stdout", "stderr", "stdin"):
+            if getattr(sys, _name) is None:
+                setattr(sys, _name, open(os.devnull,
+                                         "w" if _name != "stdin" else "r"))
         from local_ai_studio.webui import self_test
         return self_test()
     if not args or args == ["--gui"]:
@@ -77,7 +82,17 @@ def main():
                     f.write(traceback.format_exc())
             except Exception:
                 pass
-            raise
+            # 不直接抛错闪退：日志已写，尽量弹窗说明
+            try:
+                import tkinter as _tk
+                from tkinter import messagebox as _mb
+                _root = _tk.Tk(); _root.withdraw()
+                _mb.showerror("Local AI Studio",
+                              "启动失败，详情见程序旁 local-ai-studio.log")
+                _root.destroy()
+            except Exception:
+                pass
+            return 1
     _attach_console()
     from local_ai_studio.cli import main as cli_main
     return cli_main(args)

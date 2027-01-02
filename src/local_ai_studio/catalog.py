@@ -64,12 +64,93 @@ _TOOLS = [
  ("fit_check", "office", "适不适合我", "Fit Check",
   "按本机配置和预算判断AI工具/模型能不能跑、值不值", "builtin", 0, "chat",
   "{input}"),
+ ("invoice_helper", "office", "AI发票助手", "Invoice Helper",
+  "发票识别台账、金额校验、重复报销提醒、CSV导出", "builtin", 0, "", "{input}"),
+ ("contract_review", "office", "AI合同审查", "Contract Review",
+  "本地查合同坑：自动续约/单方条款/高额违约金/缺失条款", "builtin", 0, "chat", "{input}"),
+ ("meeting_assistant", "office", "AI会议助手", "Meeting Assistant",
+  "录音文稿→结论、待办负责人截止、风险与待确认问题", "builtin", 0, "chat", "{input}"),
+ ("resume_opt", "office", "AI简历优化", "Resume Optimizer",
+  "简历评分、岗位关键词匹配、弱表述改写示范", "builtin", 0, "chat", "{input}"),
+ ("customer_service", "office", "AI客服话术", "Customer Service Scripts",
+  "按场景生成安抚版/规则版话术，查忌讳说法", "builtin", 0, "chat", "{input}"),
+ ("topic_ideas", "create", "AI选题助手", "Topic Ideas",
+  "12个角度选题+钩子+一周排期，不联网追热点", "builtin", 0, "chat", "{input}"),
+ ("reading_notes", "office", "AI读书笔记", "Reading Notes",
+  "书摘→要点、金句、思考题、Anki记忆卡片", "builtin", 0, "chat", "{input}"),
+ ("bookkeeping", "office", "AI记账", "Bookkeeping",
+  "一句话记账、分类汇总、重复提醒、CSV账本", "builtin", 0, "", "{input}"),
+ ("novel_continue", "create", "AI小说续写", "Novel Continuation",
+  "按前文文风续写，有模型出正文、无模型给节拍骨架", "builtin", 0, "chat", "{input}"),
+ ("murder_mystery", "create", "AI剧本杀", "Murder Mystery",
+  "生成角色秘密、时间线、线索卡与主持人手册", "builtin", 0, "chat", "{input}"),
+ ("debate_practice", "create", "AI辩论陪练", "Debate Practice",
+  "正反论点、攻防话术、陪练提问与论点评分", "builtin", 0, "chat", "{input}"),
+ ("mistake_book", "office", "AI错题本", "Mistake Book",
+  "错题分类、错因、间隔复习排期、Anki导出", "builtin", 0, "chat", "{input}"),
+ ("vocab_cards", "office", "AI背单词", "Vocabulary Cards",
+  "单词卡片、记忆法、自测填空、复习排期", "builtin", 0, "chat", "{input}"),
+ ("patent_search", "office", "AI专利检索助手", "Patent Search Assistant",
+  "助手类：检索式、IPC分类、查新清单、权利要求骨架", "builtin", 0, "chat", "{input}"),
+ ("paper_assistant", "office", "AI论文助手", "Paper Assistant",
+  "助手类：论文结构、引用与量化检查、提纲", "builtin", 0, "chat", "{input}"),
+ ("experiment_design", "office", "AI实验设计助手", "Experiment Design Assistant",
+  "助手类：析因设计表、样本量估算、实验规范清单", "builtin", 0, "chat", "{input}"),
+ ("model3d", "image", "AI 3D建模助手", "3D Modeling Assistant",
+  "助手类：生成OpenSCAD/Blender参数化建模脚本", "builtin", 0, "chat", "{input}"),
+ ("robot_code", "office", "AI机器人编程助手", "Robot Coding Assistant",
+  "助手类：Arduino/ROS2/MicroPython代码骨架与安全清单", "builtin", 0, "chat", "{input}"),
+ ("chip_design", "office", "AI芯片设计助手", "Chip Design Assistant",
+  "助手类：Verilog骨架与芯片设计流程，不冒充流片", "builtin", 0, "chat", "{input}"),
+ ("quantum", "office", "AI量子计算助手", "Quantum Computing Assistant",
+  "助手类：Qiskit模拟器代码骨架，不连接量子硬件", "builtin", 0, "chat", "{input}"),
+ ("bci", "office", "AI脑机接口助手", "BCI Assistant",
+  "助手类：EEG信号处理骨架与安全伦理清单，非医疗设备", "builtin", 0, "chat", "{input}"),
+ ("autonomous_driving", "office", "AI自动驾驶助手", "Autonomous Driving Assistant",
+  "助手类：系统架构与安全清单，不冒充可上路系统", "builtin", 0, "chat", "{input}"),
+ ("new_materials", "office", "AI新材料助手", "New Materials Assistant",
+  "助手类：配比矩阵、研发流程与安全清单", "builtin", 0, "chat", "{input}"),
 ]
 
 TOOLS = [dict(id=t[0], category=t[1], name_zh=t[2], name_en=t[3], desc=t[4],
               engine=t[5], min_vram=t[6], model_task=t[7], template=t[8])
          for t in _TOOLS]
 TOOL_BY_ID = {t["id"]: t for t in TOOLS}
+
+# ------------------------------------------------------------ 分组入口
+# 能力不删减：写作/学习/科技三类合并为分组入口，点开选子工具，
+# 首页只显示入口，避免 62 个工具平铺繁琐。
+GROUPS = {
+ "writing_group": ["writing", "novel_continue", "video_script",
+                   "title_tags", "murder_mystery"],
+ "learning_group": ["mistake_book", "vocab_cards", "reading_notes",
+                    "debate_practice"],
+ "tech_group": ["patent_search", "paper_assistant",
+                "experiment_design", "model3d", "robot_code",
+                "chip_design", "quantum", "bci",
+                "autonomous_driving", "new_materials"],
+}
+GROUP_OF = {member: gid for gid, members in GROUPS.items()
+            for member in members}
+_GROUP_DEFS = [
+ ("writing_group", "create", "AI写作工坊", "AI Writing Studio",
+  "写作/小说续写/短视频脚本/标题标签/剧本杀，点开选"),
+ ("learning_group", "office", "AI学习助手", "AI Learning Assistant",
+  "错题本/背单词/读书笔记/辩论陪练，点开选"),
+ ("tech_group", "office", "AI科技前沿助手", "AI Frontier Assistant",
+  "专利/论文/实验/3D/机器人/芯片/量子/脑机/驾驶/材料，点开选"),
+]
+for _gid, _cat, _zh, _en, _desc in _GROUP_DEFS:
+    _tool = dict(id=_gid, category=_cat, name_zh=_zh, name_en=_en,
+                 desc=_desc, engine="builtin", min_vram=0,
+                 model_task="chat", template="{input}",
+                 members=GROUPS[_gid])
+    TOOLS.append(_tool)
+    TOOL_BY_ID[_gid] = _tool
+for _tool in TOOLS:
+    _tool.setdefault("members", [])
+    _tool["group"] = GROUP_OF.get(_tool["id"], "")
+    _tool["hidden"] = _tool["id"] in GROUP_OF
 
 # 任务 -> 候选模型（Ollama tag, 参数B, 流畅显存GB, 最低内存GB, 说明）
 MODELS = {

@@ -14,7 +14,8 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import ai_edit, editor as editor_engine, painter, trust
+from . import (ai_edit, editor as editor_engine, frontier, life, office,
+               painter, play, pwa, research, trust)
 from . import engines
 from .app_html import HTML
 from .catalog import TOOL_BY_ID, TOOLS, best_model
@@ -22,7 +23,7 @@ from .evolve import Evolve
 from .hardware import detect
 from .i18n import DEFAULT_LANG, UI, normalize_lang
 
-TITLE = "Local AI Studio"
+TITLE = "本地AI工具箱"
 _ICON_SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">'
     '<rect width="1024" height="1024" rx="228" fill="#0a84ff"/>'
@@ -109,6 +110,7 @@ def status(refresh=False):
                      "disk_free_gb": hw.disk_free_gb, "model": hw.model,
                      "detected": hw.detected},
         "engines": eng, "tools": tools, "evolve": ev.level(),
+        "server": {"lan_ip": pwa.lan_ip(), "pwa": True},
         "memories": ev.data["memories"][-20:],
     }
 
@@ -117,6 +119,9 @@ def run_tool(tool_id, user_input, file_path="", lang=DEFAULT_LANG):
     tool = TOOL_BY_ID.get(tool_id)
     if not tool:
         raise ValueError("未知工具")
+    if tool.get("members"):
+        raise ValueError("这是分组入口，请先选择子工具：" +
+                         "、".join(tool["members"]))
     ev = evolve()
     ev.record_history(tool_id, user_input or file_path)
     eng = cached_engines()
@@ -169,6 +174,180 @@ def run_tool(tool_id, user_input, file_path="", lang=DEFAULT_LANG):
         result = trust.fit_check(user_input, hw)
         return {"result": trust.format_fit(result, lang),
                 "model": "builtin"}
+
+
+    _OFFICE = ("invoice_helper", "contract_review", "meeting_assistant",
+               "resume_opt", "customer_service", "topic_ideas",
+               "reading_notes", "bookkeeping", "novel_continue",
+               "murder_mystery", "debate_practice", "mistake_book",
+               "vocab_cards", "patent_search", "paper_assistant",
+               "experiment_design", "model3d", "robot_code",
+               "chip_design", "quantum", "bci",
+               "autonomous_driving", "new_materials")
+    if tool_id in _OFFICE:
+        text = user_input
+        if file_path.strip():
+            file_text = office.read_document(file_path)
+            text = (text + "\n" + file_text).strip() if text.strip() \
+                else file_text
+        out_dir = engines.output_dir()
+        if tool_id == "invoice_helper":
+            report = office.parse_invoices(text)
+            saved = out_dir / "invoices.csv"
+            saved.write_text(office.invoices_csv(report),
+                             encoding="utf-8-sig")
+            return {"result": office.format_invoices(
+                report, lang, str(saved)), "model": "builtin"}
+        if tool_id == "bookkeeping":
+            report = life.parse_ledger(text)
+            saved = out_dir / "ledger.csv"
+            saved.write_text(life.ledger_csv(report),
+                             encoding="utf-8-sig")
+            return {"result": life.format_ledger(
+                report, lang, str(saved)), "model": "builtin"}
+        if tool_id == "mistake_book":
+            report = play.mistake_book(text)
+            saved = out_dir / "mistakes-anki.tsv"
+            saved.write_text(play.mistakes_tsv(report),
+                             encoding="utf-8")
+            result = play.format_mistakes(report, lang, str(saved))
+        elif tool_id == "vocab_cards":
+            report = play.vocab_cards(text)
+            saved = out_dir / "vocab-anki.tsv"
+            saved.write_text(play.vocab_tsv(report), encoding="utf-8")
+            result = play.format_vocab(report, lang, str(saved))
+        elif tool_id == "reading_notes":
+            report = life.reading_notes(text)
+            saved = out_dir / "reading-cards.tsv"
+            saved.write_text("\n".join(
+                f"{c['front']}\t{c['back']}\treading"
+                for c in report["cards"]) + "\n", encoding="utf-8")
+            result = life.format_reading(report, lang, str(saved))
+        elif tool_id == "meeting_assistant":
+            report = office.meeting_minutes(text)
+            saved = out_dir / "meeting-minutes.md"
+            result = office.format_meeting(report, lang, str(saved))
+            saved.write_text(result, encoding="utf-8")
+        elif tool_id == "contract_review":
+            result = office.format_contract(
+                office.review_contract(text), lang)
+        elif tool_id == "resume_opt":
+            result = office.format_resume(
+                office.optimize_resume(text), lang)
+        elif tool_id == "customer_service":
+            result = life.format_service(
+                life.service_scripts(text), lang)
+        elif tool_id == "topic_ideas":
+            result = life.format_topics(
+                life.topic_ideas(text), lang)
+        elif tool_id == "novel_continue":
+            result = play.format_novel(
+                play.novel_continue(text), lang)
+        elif tool_id == "murder_mystery":
+            result = play.format_mystery(
+                play.murder_mystery(text), lang)
+        elif tool_id == "debate_practice":
+            result = play.format_debate(
+                play.debate_practice(text), lang)
+        elif tool_id == "patent_search":
+            result = research.format_patent(
+                research.patent_search(text), lang)
+        elif tool_id == "paper_assistant":
+            result = research.format_paper(
+                research.paper_assistant(text), lang)
+        elif tool_id == "experiment_design":
+            result = research.format_experiment(
+                research.experiment_design(text), lang)
+        elif tool_id == "model3d":
+            report = research.model3d(text)
+            saved = out_dir / "model.scad"
+            saved.write_text(report["scad"], encoding="utf-8")
+            (out_dir / "model-blender.py").write_text(
+                report["blender"], encoding="utf-8")
+            result = research.format_model3d(report, lang, str(saved))
+        elif tool_id == "robot_code":
+            report = research.robot_code(text)
+            ext = {"Arduino": "robot.ino", "ROS2": "robot_ros2.py",
+                   "MicroPython": "robot_main.py"}[report["platform"]]
+            saved = out_dir / ext
+            saved.write_text(report["code"], encoding="utf-8")
+            result = research.format_robot(report, lang, str(saved))
+        elif tool_id == "chip_design":
+            report = frontier.chip_design(text)
+            saved = out_dir / "chip_top.v"
+            saved.write_text(report["verilog"], encoding="utf-8")
+            result = frontier.format_chip(report, lang, str(saved))
+        elif tool_id == "quantum":
+            report = frontier.quantum(text)
+            saved = out_dir / "quantum_circuit.py"
+            saved.write_text(report["code"], encoding="utf-8")
+            result = frontier.format_quantum(report, lang, str(saved))
+        elif tool_id == "bci":
+            report = frontier.bci(text)
+            saved = out_dir / "bci_eeg.py"
+            saved.write_text(report["code"], encoding="utf-8")
+            result = frontier.format_bci(report, lang, str(saved))
+        elif tool_id == "autonomous_driving":
+            result = frontier.format_driving(
+                frontier.autonomous_driving(text), lang)
+        else:  # new_materials
+            result = frontier.format_materials(
+                frontier.new_materials(text), lang)
+        model = engines.pick_installed_model(eng["ollama_models"])
+        if model:
+            prompts = {
+                "contract_review": "你是合同审查助手。补充指出以下合同"
+                "对弱势一方不利的条款与谈判话术，不编造法条：\n",
+                "meeting_assistant": "把以下会议文稿再提炼一版纪要："
+                "结论、待办负责人截止、风险，不要编造：\n",
+                "resume_opt": "逐段优化以下简历：量化成果、动词有力、"
+                "贴合岗位，不编造经历：\n",
+                "customer_service": "结合客户原话，写一版更贴切的客服"
+                "回复：先共情再解决再收尾：\n",
+                "topic_ideas": "为以下定位再扩10个选题，带钩子和"
+                "拍摄形式，不追热点：\n",
+                "reading_notes": "解读以下书摘：核心观点、论证、"
+                "对普通人的启发：\n",
+                "novel_continue": "按前文文风续写下一章约1500字，"
+                "人物一致、章末留钩子：\n",
+                "murder_mystery": "把以下剧本杀骨架扩写：每人完整"
+                "秘密、三轮搜证、复盘词：\n",
+                "debate_practice": "你是辩论陪练，针对辩题向我"
+                "提出最难的3个质询并给参考回应：\n",
+                "mistake_book": "为以下错题各生成一道同类变式题"
+                "并附答案解析：\n",
+                "vocab_cards": "为以下单词补音标、中文释义、"
+                "例句和记忆法：\n",
+                "patent_search": "补充专利检索同义词与区别特征"
+                "分析，不编造专利号：\n",
+                "paper_assistant": "逐段润色以下论文草稿，"
+                "保持学术语气，不编造数据：\n",
+                "experiment_design": "评审以下实验设计：混杂因素、"
+                "对照与统计方法建议：\n",
+                "model3d": "把以下3D需求细化为参数化建模步骤"
+                "与尺寸建议：\n",
+                "robot_code": "评审以下机器人需求，给接线与"
+                "调试步骤：\n",
+                "chip_design": "评审以下芯片需求，给架构划分"
+                "与验证计划，不承诺流片：\n",
+                "quantum": "讲解以下量子任务的原理与电路"
+                "优化建议：\n",
+                "bci": "讲解以下脑机任务的信号处理与"
+                "实验范式建议，注意伦理：\n",
+                "autonomous_driving": "评审以下自动驾驶方案的"
+                "感知融合与安全冗余：\n",
+                "new_materials": "评审以下新材料目标，给文献"
+                "方向与表征建议：\n",
+            }
+            if tool_id in prompts:
+                try:
+                    extra, used = engines.llm_generate(
+                        prompts[tool_id] + text[:6000], model=model)
+                    return {"result": result + "\n\n本地大模型增强：\n"
+                            + extra, "model": used}
+                except Exception:
+                    pass
+        return {"result": result, "model": "builtin"}
 
     if tool["engine"] == "ffmpeg":
         op = {"trim": "trim", "merge": "merge", "compress": "compress",
@@ -277,6 +456,11 @@ class Handler(BaseHTTPRequestHandler):
             data = gzip.compress(data, compresslevel=6)
             self.send_header("Content-Encoding", "gzip")
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers",
+                         "Content-Type")
+        self.send_header("Access-Control-Allow-Methods",
+                         "GET, POST, OPTIONS")
         self.end_headers()
         self.wfile.write(data)
 
@@ -312,6 +496,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(chunk)
                 remaining -= len(chunk)
 
+    def do_OPTIONS(self):
+        self._send(204, b"")
+
     def do_GET(self):
         global _last_ping
         path = urllib.parse.urlparse(self.path)
@@ -319,6 +506,19 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path.path == "/":
                 self._send(200, render_html(), "text/html; charset=utf-8")
+            elif path.path == "/manifest.webmanifest":
+                self._send(200, pwa.manifest_json(),
+                           "application/manifest+json; charset=utf-8")
+            elif path.path == "/sw.js":
+                self._send(200, pwa.SERVICE_WORKER,
+                           "text/javascript; charset=utf-8")
+            elif path.path in ("/icon-512.png", "/icon-192.png",
+                               "/apple-touch-icon.png"):
+                icon = pwa.icon_png()
+                if icon:
+                    self._send(200, icon, "image/png")
+                else:
+                    self._send(404, json.dumps({"error": "no icon"}))
             elif path.path == "/api/ping":
                 _last_ping = time.time()
                 self._send(200, "{}")
@@ -448,8 +648,8 @@ class _Server(ThreadingHTTPServer):
     allow_reuse_address = True
 
 
-def make_server(port=0):
-    return _Server(("127.0.0.1", port), Handler)
+def make_server(port=0, host="127.0.0.1"):
+    return _Server((host, port), Handler)
 
 
 def self_test():
@@ -459,7 +659,7 @@ def self_test():
     import urllib.request
     with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5) as r:
         html = r.read().decode("utf-8")
-    assert "Local AI Studio" in html and "__UI_JSON__" not in html
+    assert "本地AI工具箱" in html and "Local AI Studio" in html and "__UI_JSON__" not in html
     with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/status",
                                 timeout=30) as r:
         data = json.loads(r.read().decode("utf-8"))
@@ -469,47 +669,91 @@ def self_test():
     return 0
 
 
+
+def _browser_candidates():
+    """Edge/Chrome 可执行文件候选。
+
+    Windows 上 Edge/Chrome 通常不在 PATH 里，只用 shutil.which 会找不到，
+    然后误跳默认浏览器；必须查 Program Files / LOCALAPPDATA 固定位置。
+    """
+    names = []
+    if sys.platform.startswith("win"):
+        for root in (os.environ.get("ProgramFiles(x86)", ""),
+                     os.environ.get("ProgramFiles", ""),
+                     os.environ.get("LOCALAPPDATA", "")):
+            if root:
+                names += [os.path.join(
+                    root, r"Microsoft\Edge\Application\msedge.exe"),
+                    os.path.join(
+                        root, r"Google\Chrome\Application\chrome.exe")]
+        names += ["msedge", "chrome"]
+    elif sys.platform == "darwin":
+        names += ["/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+                  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                  "microsoft-edge", "google-chrome"]
+    else:
+        names += ["microsoft-edge", "google-chrome", "google-chrome-stable",
+                  "chromium", "chromium-browser", "brave-browser"]
+    found = []
+    for name in names:
+        try:
+            path = name if os.path.isfile(name) else shutil.which(name)
+        except Exception:
+            path = None
+        if path and path not in found:
+            found.append(path)
+    return found
+
+
 def _open_window(url):
     try:
-        import webview  # pywebview（可选）
+        import webview
         webview.create_window(TITLE, url, width=1180, height=780)
         webview.start()
         return True
     except Exception:
         pass
-    for exe in ("msedge", "chrome", "google-chrome", "chromium",
-                "chromium-browser"):
-        path = shutil.which(exe)
-        if path:
-            subprocess.Popen([path, f"--app={url}",
-                              "--window-size=1180,780"],
+    for exe in _browser_candidates():
+        # 独立 profile：已开着 Edge/Chrome 时 --app 也开独立应用窗口，
+        # 不会把页面塞进已有浏览器窗口/标签页。
+        profile = Path.home() / ".cache" / "local-ai-studio" / "browser-profile"
+        try:
+            profile.mkdir(parents=True, exist_ok=True)
+            subprocess.Popen([exe, "--app=" + url,
+                              "--window-size=1180,780",
+                              "--user-data-dir=" + str(profile),
+                              "--no-first-run", "--disable-extensions"],
+                             stdin=subprocess.DEVNULL,
                              stdout=subprocess.DEVNULL,
                              stderr=subprocess.DEVNULL)
             return False
-    if sys.platform.startswith("win"):
-        for cand in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-                     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-                     r"C:\Program Files\Google\Chrome\Application\chrome.exe"):
-            if os.path.exists(cand):
-                subprocess.Popen([cand, f"--app={url}",
-                                  "--window-size=1180,780"])
-                return False
+        except Exception:
+            continue
     webbrowser.open(url)
     return False
-
 
 def main():
     global _last_ping
     server = make_server(0)
     port = server.server_address[1]
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    _last_ping = time.time()
+    started = time.time()
+    _last_ping = started
     native = _open_window(f"http://127.0.0.1:{port}/")
     if native:
         server.shutdown()
         return 0
-    # 页面每4秒 ping；关窗后 ping 停止，进程自动退出不残留
-    while time.time() - _last_ping < 25:
+    # 页面每4秒 ping；关窗后 ping 停止，进程自动退出不残留。
+    # 首次 ping 前给足冷启动时间（慢机器开 Edge 可能超过25秒，
+    # 旧逻辑会在页面加载前就退出，窗口打开即失效）。
+    seen_ping = False
+    while True:
+        if _last_ping > started:
+            seen_ping = True
+        if seen_ping and time.time() - _last_ping > 25:
+            break
+        if not seen_ping and time.time() - started > 180:
+            break
         time.sleep(1)
     server.shutdown()
     return 0

@@ -171,5 +171,35 @@ class UiTest(unittest.TestCase):
         self.assertIn("ollama_models", data["engines"])
 
 
+
+class TestAppNames(unittest.TestCase):
+    EXPECTED = ('本地AI工具箱', 'Local AI Studio', 'ローカルAIツール箱', '로컬 AI 도구함', 'Estudio de IA local', 'Studio IA local', 'Lokales KI-Studio', 'Estúdio de IA local', 'Локальная ИИ-студия', 'استوديو الذكاء الاصطناعي المحلي')
+
+    def test_app_names_10_langs(self):
+        from local_ai_studio.i18n import APP_NAMES, LANGS, app_name
+        self.assertEqual(len(APP_NAMES), 10)
+        self.assertEqual(tuple(APP_NAMES), self.EXPECTED)
+        self.assertEqual(len(LANGS), 10)
+        for lang, name in zip(LANGS, self.EXPECTED):
+            self.assertEqual(app_name(lang), name, lang)
+        self.assertEqual(app_name("zh-CN"), self.EXPECTED[0])
+        self.assertEqual(app_name("en-US"), self.EXPECTED[1])
+        self.assertEqual(app_name("xx-unknown"), self.EXPECTED[0])
+        self.assertEqual(app_name(None), self.EXPECTED[0])
+        self.assertEqual(app_name(""), self.EXPECTED[0])
+
+    def test_ui_title_follows_language(self):
+        from local_ai_studio.i18n import LANGS, UI
+        for lang, name in zip(LANGS, self.EXPECTED):
+            self.assertEqual(UI[lang]["app_name"], name, lang)
+        self.assertNotEqual(UI["zh-CN"]["app_name"], UI["en"]["app_name"])
+
+    def test_html_and_window_title_chinese(self):
+        from local_ai_studio.app_html import HTML
+        from local_ai_studio.webui import TITLE
+        self.assertIn("<title>本地AI工具箱</title>", HTML)
+        self.assertIn('document.title=t("app_name")', HTML)
+        self.assertEqual(TITLE, "本地AI工具箱")
+
 if __name__ == "__main__":
     unittest.main()
